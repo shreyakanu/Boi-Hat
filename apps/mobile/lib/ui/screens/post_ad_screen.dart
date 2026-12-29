@@ -424,11 +424,13 @@ class _PostAdScreenState extends State<PostAdScreen> {
                         ),
                       ),
                       validator: (val) {
-                        if (val == null || val.trim().isEmpty)
+                        if (val == null || val.trim().isEmpty) {
                           return 'মূল্য দিন';
+                        }
                         final parsed = double.tryParse(val.trim());
-                        if (parsed == null || parsed < 1)
+                        if (parsed == null || parsed < 1) {
                           return 'সঠিক সংখ্যা দিন';
+                        }
                         return null;
                       },
                     ),
