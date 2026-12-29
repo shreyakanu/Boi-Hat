@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/api_client.dart';
 import '../../core/app_theme.dart';
 import '../../providers/books_provider.dart';
@@ -92,7 +93,10 @@ class _ServerConfigDialogState extends State<ServerConfigDialog> {
         children: [
           Icon(Icons.settings_ethernet, color: AppTheme.primary),
           SizedBox(width: 8),
-          Text('সার্ভার আইপি কনফিগারেশন', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(
+            'সার্ভার আইপি কনফিগারেশন',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
         ],
       ),
       content: SingleChildScrollView(
@@ -118,13 +122,17 @@ class _ServerConfigDialogState extends State<ServerConfigDialog> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: _testResult == true ? const Color(0xFFDCFCE7) : const Color(0xFFFEE2E2),
+                  color: _testResult == true
+                      ? const Color(0xFFDCFCE7)
+                      : const Color(0xFFFEE2E2),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   _testMessage!,
                   style: TextStyle(
-                    color: _testResult == true ? AppTheme.primaryDark : const Color(0xFFB91C1C),
+                    color: _testResult == true
+                        ? AppTheme.primaryDark
+                        : const Color(0xFFB91C1C),
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
@@ -140,12 +148,19 @@ class _ServerConfigDialogState extends State<ServerConfigDialog> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.network_ping, size: 16),
-              label: const Text('কানেকশন টেস্ট করুন (/health)', style: TextStyle(fontSize: 12)),
+              label: const Text(
+                'কানেকশন টেস্ট করুন (/health)',
+                style: TextStyle(fontSize: 12),
+              ),
             ),
             const Divider(height: 24),
             const Text(
               'সেন্ট্রি (Sentry) মনিটরিং টেস্ট:',
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppTheme.textSecondary),
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.textSecondary,
+              ),
             ),
             const SizedBox(height: 8),
             ElevatedButton.icon(
@@ -158,7 +173,10 @@ class _ServerConfigDialogState extends State<ServerConfigDialog> {
                 throw StateError('This is test exception');
               },
               icon: const Icon(Icons.bug_report, size: 16),
-              label: const Text('Verify Sentry Setup', style: TextStyle(fontSize: 12)),
+              label: const Text(
+                'Verify Sentry Setup',
+                style: TextStyle(fontSize: 12),
+              ),
             ),
           ],
         ),
@@ -167,16 +185,16 @@ class _ServerConfigDialogState extends State<ServerConfigDialog> {
         TextButton.icon(
           onPressed: _resetDefault,
           icon: const Icon(Icons.restore, size: 16),
-          label: const Text('ডিফল্টে রিসেট', style: TextStyle(color: AppTheme.textSecondary)),
+          label: const Text(
+            'ডিফল্টে রিসেট',
+            style: TextStyle(color: AppTheme.textSecondary),
+          ),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('বাতিল'),
         ),
-        ElevatedButton(
-          onPressed: _saveUrl,
-          child: const Text('সেভ করুন'),
-        ),
+        ElevatedButton(onPressed: _saveUrl, child: const Text('সেভ করুন')),
       ],
     );
   }

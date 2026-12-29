@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/app_theme.dart';
 import '../../data/models/book_model.dart';
 import '../../providers/books_provider.dart';
@@ -63,7 +64,10 @@ class _SearchScreenState extends State<SearchScreen> {
         children: [
           // Search Input Bar
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 8.0,
+            ),
             child: TextField(
               controller: _searchController,
               autofocus: widget.initialCategoryId == null,
@@ -136,7 +140,9 @@ class _SearchScreenState extends State<SearchScreen> {
                   selected: _selectedCondition == 'acceptable',
                   selectedColor: AppTheme.primaryContainer,
                   onSelected: (val) {
-                    setState(() => _selectedCondition = val ? 'acceptable' : '');
+                    setState(
+                      () => _selectedCondition = val ? 'acceptable' : '',
+                    );
                     _performSearch();
                   },
                 ),
@@ -147,13 +153,21 @@ class _SearchScreenState extends State<SearchScreen> {
 
           // Search Status Header
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 4.0,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  _isSearching ? 'অনুসন্ধান চলছে...' : '${_results.length}টি বই পাওয়া গেছে',
-                  style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+                  _isSearching
+                      ? 'অনুসন্ধান চলছে...'
+                      : '${_results.length}টি বই পাওয়া গেছে',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTheme.textSecondary,
+                  ),
                 ),
               ],
             ),
@@ -162,43 +176,56 @@ class _SearchScreenState extends State<SearchScreen> {
           // Results Grid
           Expanded(
             child: _isSearching
-                ? const Center(child: CircularProgressIndicator(color: AppTheme.primary))
+                ? const Center(
+                    child: CircularProgressIndicator(color: AppTheme.primary),
+                  )
                 : _results.isEmpty
-                    ? Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.search_off, size: 64, color: Colors.grey.shade400),
-                            const SizedBox(height: 12),
-                            const Text(
-                              'কোনো ফলাফল পাওয়া যায়নি',
-                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.textSecondary),
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              'অন্য কোনো নাম বা লেখকের বানান দিয়ে চেষ্টা করুন।',
-                              style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
-                            ),
-                          ],
+                ? Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.search_off,
+                          size: 64,
+                          color: Colors.grey.shade400,
                         ),
-                      )
-                    : GridView.builder(
-                        padding: const EdgeInsets.all(16.0),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        const SizedBox(height: 12),
+                        const Text(
+                          'কোনো ফলাফল পাওয়া যায়নি',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          'অন্য কোনো নাম বা লেখকের বানান দিয়ে চেষ্টা করুন।',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF94A3B8),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : GridView.builder(
+                    padding: const EdgeInsets.all(16.0),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           childAspectRatio: 0.65,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 12,
                         ),
-                        itemCount: _results.length,
-                        itemBuilder: (context, index) {
-                          return BookCard(book: _results[index]);
-                        },
-                      ),
+                    itemCount: _results.length,
+                    itemBuilder: (context, index) {
+                      return BookCard(book: _results[index]);
+                    },
+                  ),
           ),
         ],
       ),
     );
   }
 }
-

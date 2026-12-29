@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/api_client.dart';
 import '../../core/app_theme.dart';
 import '../../core/formatters.dart';
@@ -60,7 +61,9 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
     final book = _book;
     if (book == null) return;
 
-    final addressController = TextEditingController(text: 'ধানমন্ডি ২৭, ঢাকা - ১২০৯');
+    final addressController = TextEditingController(
+      text: 'ধানমন্ডি ২৭, ঢাকা - ১২০৯',
+    );
     String paymentMethod = 'cod';
     bool isOrdering = false;
 
@@ -93,173 +96,247 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'অর্ডার নিশ্চিতকরণ',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.textPrimary,
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: () => Navigator.of(context).pop(),
+                          ),
+                        ],
+                      ),
+                      const Divider(),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: CachedNetworkImage(
+                              imageUrl: book.primaryImageUrl,
+                              width: 50,
+                              height: 70,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  book.titleBn,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  Formatters.formatPrice(book.price),
+                                  style: const TextStyle(
+                                    color: AppTheme.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      TextField(
+                        controller: addressController,
+                        decoration: const InputDecoration(
+                          labelText: 'ডেলিভারি ঠিকানা',
+                          hintText: 'বাসা/রোড, এলাকা, থানা, জেলা',
+                          prefixIcon: Icon(
+                            Icons.location_on,
+                            color: AppTheme.primary,
+                          ),
+                        ),
+                        maxLines: 2,
+                      ),
+                      const SizedBox(height: 16),
                       const Text(
-                        'অর্ডার নিশ্চিতকরণ',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: () => Navigator.of(context).pop(),
-                      ),
-                    ],
-                  ),
-                  const Divider(),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: CachedNetworkImage(
-                          imageUrl: book.primaryImageUrl,
-                          width: 50,
-                          height: 70,
-                          fit: BoxFit.cover,
+                        'পেমেন্ট পদ্ধতি নির্বাচন করুন:',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ChoiceChip(
+                              label: const Text('ক্যাশ অন ডেলিভারি'),
+                              selected: paymentMethod == 'cod',
+                              selectedColor: AppTheme.primaryContainer,
+                              onSelected: (_) =>
+                                  setModalState(() => paymentMethod = 'cod'),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: ChoiceChip(
+                              label: const Text('বিকাশ / নগদ (এসক্রো)'),
+                              selected: paymentMethod == 'sslcommerz',
+                              selectedColor: AppTheme.primaryContainer,
+                              onSelected: (_) => setModalState(
+                                () => paymentMethod = 'sslcommerz',
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF8FAFC),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                        ),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              book.titleBn,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  'বইয়ের মূল্য',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: AppTheme.textSecondary,
+                                  ),
+                                ),
+                                Text(
+                                  Formatters.formatPrice(book.price),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
                             ),
                             const SizedBox(height: 4),
-                            Text(
-                              Formatters.formatPrice(book.price),
-                              style: const TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  'ডেলিভারি চার্জ (পাঠাও/রেডএক্স)',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: AppTheme.textSecondary,
+                                  ),
+                                ),
+                                Text(
+                                  Formatters.formatPrice(deliveryFee),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const Divider(height: 16),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  'সর্বমোট',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Text(
+                                  Formatters.formatPrice(totalAmount),
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppTheme.primary,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: addressController,
-                    decoration: const InputDecoration(
-                      labelText: 'ডেলিভারি ঠিকানা',
-                      hintText: 'বাসা/রোড, এলাকা, থানা, জেলা',
-                      prefixIcon: Icon(Icons.location_on, color: AppTheme.primary),
-                    ),
-                    maxLines: 2,
-                  ),
-                  const SizedBox(height: 16),
-                  const Text('পেমেন্ট পদ্ধতি নির্বাচন করুন:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ChoiceChip(
-                          label: const Text('ক্যাশ অন ডেলিভারি'),
-                          selected: paymentMethod == 'cod',
-                          selectedColor: AppTheme.primaryContainer,
-                          onSelected: (_) => setModalState(() => paymentMethod = 'cod'),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: ChoiceChip(
-                          label: const Text('বিকাশ / নগদ (এসক্রো)'),
-                          selected: paymentMethod == 'sslcommerz',
-                          selectedColor: AppTheme.primaryContainer,
-                          onSelected: (_) => setModalState(() => paymentMethod = 'sslcommerz'),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text('বইয়ের মূল্য', style: TextStyle(fontSize: 13, color: AppTheme.textSecondary)),
-                            Text(Formatters.formatPrice(book.price), style: const TextStyle(fontWeight: FontWeight.bold)),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text('ডেলিভারি চার্জ (পাঠাও/রেডএক্স)', style: TextStyle(fontSize: 13, color: AppTheme.textSecondary)),
-                            Text(Formatters.formatPrice(deliveryFee), style: const TextStyle(fontWeight: FontWeight.bold)),
-                          ],
-                        ),
-                        const Divider(height: 16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text('সর্বমোট', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
-                            Text(
-                              Formatters.formatPrice(totalAmount),
-                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.primary),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: isOrdering
-                        ? null
-                        : () async {
-                            final addr = addressController.text.trim();
-                            if (addr.isEmpty) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('ডেলিভারি ঠিকানা লিখুন')),
-                              );
-                              return;
-                            }
-                            setModalState(() => isOrdering = true);
-                            final nav = Navigator.of(ctx);
-                            final messenger = ScaffoldMessenger.of(ctx);
-                            try {
-                              final ordersProvider = Provider.of<OrdersProvider>(context, listen: false);
-                              final order = await ordersProvider.createOrder(
-                                bookId: book.id,
-                                deliveryAddress: addr,
-                                paymentMethod: paymentMethod,
-                              );
-                              nav.pop();
-                              messenger.showSnackBar(
-                                SnackBar(
-                                  content: Text('অর্ডার সফল হয়েছে! ট্র্যাকিং নম্বর: ${order.orderNumber}'),
-                                  backgroundColor: AppTheme.primary,
+                      const SizedBox(height: 20),
+                      ElevatedButton(
+                        onPressed: isOrdering
+                            ? null
+                            : () async {
+                                final addr = addressController.text.trim();
+                                if (addr.isEmpty) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('ডেলিভারি ঠিকানা লিখুন'),
+                                    ),
+                                  );
+                                  return;
+                                }
+                                setModalState(() => isOrdering = true);
+                                final nav = Navigator.of(ctx);
+                                final messenger = ScaffoldMessenger.of(ctx);
+                                try {
+                                  final ordersProvider =
+                                      Provider.of<OrdersProvider>(
+                                        context,
+                                        listen: false,
+                                      );
+                                  final order = await ordersProvider
+                                      .createOrder(
+                                        bookId: book.id,
+                                        deliveryAddress: addr,
+                                        paymentMethod: paymentMethod,
+                                      );
+                                  nav.pop();
+                                  messenger.showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        'অর্ডার সফল হয়েছে! ট্র্যাকিং নম্বর: ${order.orderNumber}',
+                                      ),
+                                      backgroundColor: AppTheme.primary,
+                                    ),
+                                  );
+                                } catch (e) {
+                                  setModalState(() => isOrdering = false);
+                                  final msg = e
+                                      .toString()
+                                      .replaceAll('Exception: ', '')
+                                      .trim();
+                                  messenger.showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        msg.isNotEmpty ? msg : 'অর্ডার সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।',
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                        child: isOrdering
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
                                 ),
-                              );
-                            } catch (e) {
-                              setModalState(() => isOrdering = false);
-                              final msg = e.toString().replaceAll('Exception: ', '').trim();
-                              messenger.showSnackBar(
-                                SnackBar(
-                                  content: Text(msg.isNotEmpty ? msg : 'অর্ডার সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।'),
-                                ),
-                              );
-                            }
-                          },
-                    child: isOrdering
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                          )
-                        : const Text('অর্ডার কনফার্ম করুন', style: TextStyle(fontSize: 15)),
-                  ),
+                              )
+                            : const Text(
+                                'অর্ডার কনফার্ম করুন',
+                                style: TextStyle(fontSize: 15),
+                              ),
+                      ),
                     ],
                   ),
                 ),
@@ -272,7 +349,11 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
   }
 
   Future<void> _handleShare(BookModel book) async {
-    await Clipboard.setData(ClipboardData(text: '${book.titleBn} - ${ApiClient.baseUrl}/books/${book.id}'));
+    await Clipboard.setData(
+      ClipboardData(
+        text: '${book.titleBn} - ${ApiClient.baseUrl}/books/${book.id}',
+      ),
+    );
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -304,7 +385,9 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(next ? 'উইশলিস্টে যোগ করা হয়েছে!' : 'উইশলিস্ট থেকে সরানো হয়েছে।'),
+            content: Text(
+              next ? 'উইশলিস্টে যোগ করা হয়েছে!' : 'উইশলিস্ট থেকে সরানো হয়েছে।',
+            ),
             backgroundColor: AppTheme.primary,
           ),
         );
@@ -342,7 +425,9 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('চ্যাট শুরু করা যায়নি। আবার চেষ্টা করুন।')),
+          const SnackBar(
+            content: Text('চ্যাট শুরু করা যায়নি। আবার চেষ্টা করুন।'),
+          ),
         );
       }
     } finally {
@@ -356,13 +441,13 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
 
     if (_isLoading || book == null) {
       return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(color: AppTheme.primary),
-        ),
+        body: Center(child: CircularProgressIndicator(color: AppTheme.primary)),
       );
     }
 
-    final images = book.images.isNotEmpty ? book.images.map((i) => i.url).toList() : [book.primaryImageUrl];
+    final images = book.images.isNotEmpty
+        ? book.images.map((i) => i.url).toList()
+        : [book.primaryImageUrl];
 
     return Scaffold(
       appBar: AppBar(
@@ -379,7 +464,9 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
               color: _isWishlisted ? Colors.red : null,
             ),
             tooltip: 'উইশলিস্ট',
-            onPressed: _isTogglingWishlist ? null : () => _handleToggleWishlist(book),
+            onPressed: _isTogglingWishlist
+                ? null
+                : () => _handleToggleWishlist(book),
           ),
         ],
       ),
@@ -397,7 +484,8 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                 children: [
                   PageView.builder(
                     itemCount: images.length,
-                    onPageChanged: (i) => setState(() => _selectedImageIndex = i),
+                    onPageChanged: (i) =>
+                        setState(() => _selectedImageIndex = i),
                     itemBuilder: (context, index) {
                       return CachedNetworkImage(
                         imageUrl: images[index],
@@ -417,7 +505,9 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                             margin: const EdgeInsets.symmetric(horizontal: 3),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: _selectedImageIndex == i ? AppTheme.primary : const Color(0xFFCBD5E1),
+                              color: _selectedImageIndex == i
+                                  ? AppTheme.primary
+                                  : const Color(0xFFCBD5E1),
                             ),
                           ),
                         ),
@@ -436,27 +526,41 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: AppTheme.primaryContainer,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           'কন্ডিশন: ${Formatters.conditionName(book.condition)}',
-                          style: const TextStyle(color: AppTheme.primaryDark, fontWeight: FontWeight.bold, fontSize: 12),
+                          style: const TextStyle(
+                            color: AppTheme.primaryDark,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
                       if (book.isRare) ...[
                         const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFFEF3C7),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: const Text(
                             '⭐ অ্যান্টিক ও দুর্লভ সংকলন',
-                            style: TextStyle(color: Color(0xFF92400E), fontWeight: FontWeight.bold, fontSize: 12),
+                            style: TextStyle(
+                              color: Color(0xFF92400E),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                       ],
@@ -467,12 +571,19 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                   // Title & Price
                   Text(
                     book.titleBn,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.textPrimary,
+                    ),
                   ),
                   if (book.titleEn != null && book.titleEn!.isNotEmpty)
                     Text(
                       book.titleEn!,
-                      style: const TextStyle(fontSize: 14, color: AppTheme.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: AppTheme.textSecondary,
+                      ),
                     ),
                   const SizedBox(height: 12),
 
@@ -482,9 +593,14 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                     children: [
                       Text(
                         Formatters.formatPrice(book.price),
-                        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.primary),
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.primary,
+                        ),
                       ),
-                      if (book.originalPrice != null && book.originalPrice! > book.price) ...[
+                      if (book.originalPrice != null &&
+                          book.originalPrice! > book.price) ...[
                         const SizedBox(width: 8),
                         Text(
                           Formatters.formatPrice(book.originalPrice!),
@@ -496,14 +612,21 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                         ),
                         const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
                             '${(((book.originalPrice! - book.price) / book.originalPrice!) * 100).toInt()}% ছাড়',
-                            style: const TextStyle(color: AppTheme.primaryDark, fontWeight: FontWeight.bold, fontSize: 11),
+                            style: const TextStyle(
+                              color: AppTheme.primaryDark,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 11,
+                            ),
                           ),
                         ),
                       ],
@@ -518,20 +641,35 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                       contentPadding: EdgeInsets.zero,
                       leading: CircleAvatar(
                         backgroundColor: AppTheme.primaryContainer,
-                        child: Text(book.author!.nameBn.substring(0, 1), style: const TextStyle(color: AppTheme.primaryDark)),
+                        child: Text(
+                          book.author!.nameBn.substring(0, 1),
+                          style: const TextStyle(color: AppTheme.primaryDark),
+                        ),
                       ),
-                      title: Text(book.author!.nameBn, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      title: Text(
+                        book.author!.nameBn,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       subtitle: const Text('লেখক'),
                     ),
                     const Divider(),
                   ],
 
                   // Description
-                  const Text('বইয়ের বিবরণ:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                  const Text(
+                    'বইয়ের বিবরণ:',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  ),
                   const SizedBox(height: 8),
                   Text(
-                    book.description.isNotEmpty ? book.description : 'এই বইটির কোনো বিস্তারিত বিবরণ দেওয়া হয়নি।',
-                    style: const TextStyle(fontSize: 14, color: Color(0xFF334155), height: 1.5),
+                    book.description.isNotEmpty
+                        ? book.description
+                        : 'এই বইটির কোনো বিস্তারিত বিবরণ দেওয়া হয়নি।',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: Color(0xFF334155),
+                      height: 1.5,
+                    ),
                   ),
                   const SizedBox(height: 20),
 
@@ -545,7 +683,11 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                     ),
                     child: const Row(
                       children: [
-                        Icon(Icons.verified_user, color: AppTheme.primary, size: 28),
+                        Icon(
+                          Icons.verified_user,
+                          color: AppTheme.primary,
+                          size: 28,
+                        ),
                         SizedBox(width: 10),
                         Expanded(
                           child: Column(
@@ -553,12 +695,19 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                             children: [
                               Text(
                                 'বই-হাট ৪৮ ঘণ্টা ক্রেতা সুরক্ষা',
-                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.primaryDark),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13,
+                                  color: AppTheme.primaryDark,
+                                ),
                               ),
                               SizedBox(height: 2),
                               Text(
                                 'বই হাতে পেয়ে চেক করার পর টাকা বিক্রেতার অ্যাকাউন্টে পৌঁছায়। কোনো ত্রুটি থাকলে ৪৮ ঘণ্টার মধ্যে রিফান্ড ক্লেইম করুন।',
-                                style: TextStyle(fontSize: 11, color: Color(0xFF065F46)),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: Color(0xFF065F46),
+                                ),
                               ),
                             ],
                           ),
@@ -590,19 +739,32 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
             Expanded(
               flex: 2,
               child: OutlinedButton.icon(
-                onPressed: _isStartingChat ? null : () => _handleStartChat(book),
+                onPressed: _isStartingChat
+                    ? null
+                    : () => _handleStartChat(book),
                 icon: _isStartingChat
                     ? const SizedBox(
                         width: 16,
                         height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primary),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppTheme.primary,
+                        ),
                       )
-                    : const Icon(Icons.chat_bubble_outline, color: AppTheme.primary),
-                label: const Text('মেসেজ', style: TextStyle(color: AppTheme.primary)),
+                    : const Icon(
+                        Icons.chat_bubble_outline,
+                        color: AppTheme.primary,
+                      ),
+                label: const Text(
+                  'মেসেজ',
+                  style: TextStyle(color: AppTheme.primary),
+                ),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: AppTheme.primary),
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
               ),
             ),
@@ -612,7 +774,10 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
               child: ElevatedButton.icon(
                 onPressed: _showOrderDialog,
                 icon: const Icon(Icons.shopping_bag_outlined),
-                label: const Text('সরাসরি অর্ডার করুন', style: TextStyle(fontWeight: FontWeight.bold)),
+                label: const Text(
+                  'সরাসরি অর্ডার করুন',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),

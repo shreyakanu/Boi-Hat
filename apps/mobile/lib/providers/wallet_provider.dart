@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../core/api_client.dart';
 import '../data/models/wallet_model.dart';
 
@@ -55,4 +56,3 @@ class WalletProvider extends ChangeNotifier {
     }
   }
 }
-

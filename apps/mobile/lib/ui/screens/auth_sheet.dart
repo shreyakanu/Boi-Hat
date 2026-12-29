@@ -1,8 +1,10 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/api_client.dart';
 import '../../core/app_theme.dart';
 import '../../core/auth_localizations.dart';
@@ -43,8 +45,10 @@ class _AuthSheetState extends State<AuthSheet> {
   final TextEditingController _identifierController = TextEditingController();
 
   // 6-box OTP Controllers & FocusNodes
-  final List<TextEditingController> _otpControllers =
-      List.generate(6, (_) => TextEditingController());
+  final List<TextEditingController> _otpControllers = List.generate(
+    6,
+    (_) => TextEditingController(),
+  );
   final List<FocusNode> _otpFocusNodes = List.generate(6, (_) => FocusNode());
 
   // Username availability state
@@ -133,7 +137,9 @@ class _AuthSheetState extends State<AuthSheet> {
       if (res['inconclusive'] == true || res['available'] == null) {
         _usernameAvailable = null;
         _usernameInconclusive = true;
-        _usernameMessage = res['message']?.toString() ?? AuthLocalizations.usernameInconclusive;
+        _usernameMessage =
+            res['message']?.toString() ??
+            AuthLocalizations.usernameInconclusive;
         _usernameTechnicalError = res['error'] != null
             ? '${res['errorType'] ?? "Error"}: ${res['error']}'.trim()
             : null;
@@ -232,14 +238,19 @@ class _AuthSheetState extends State<AuthSheet> {
 
     if (_isSignup) {
       final nameErr = AuthValidators.validateName(_nameController.text);
-      final usernameErr = AuthValidators.validateUsername(_usernameController.text);
+      final usernameErr = AuthValidators.validateUsername(
+        _usernameController.text,
+      );
       final emailErr = AuthValidators.validateEmail(_emailController.text);
 
       if (nameErr != null ||
           usernameErr != null ||
           emailErr != null ||
           (_usernameAvailable != true && !_usernameInconclusive)) {
-        setState(() => _localError = nameErr ?? usernameErr ?? emailErr ?? _usernameMessage);
+        setState(
+          () => _localError =
+              nameErr ?? usernameErr ?? emailErr ?? _usernameMessage,
+        );
         return;
       }
 
@@ -263,13 +274,16 @@ class _AuthSheetState extends State<AuthSheet> {
         final errText = AuthLocalizations.mapError(e);
         setState(() {
           _localError = errText;
-          if (errText.contains('ইতিমধ্যে অ্যাকাউন্ট খোলা হয়েছে') || errText.contains('already registered')) {
+          if (errText.contains('ইতিমধ্যে অ্যাকাউন্ট খোলা হয়েছে') ||
+              errText.contains('already registered')) {
             _showLoginShortcut = true;
           }
         });
       }
     } else {
-      final idErr = AuthValidators.validateIdentifier(_identifierController.text);
+      final idErr = AuthValidators.validateIdentifier(
+        _identifierController.text,
+      );
       if (idErr != null) {
         setState(() => _localError = idErr);
         return;
@@ -305,14 +319,19 @@ class _AuthSheetState extends State<AuthSheet> {
 
     if (_isSignup) {
       final nameErr = AuthValidators.validateName(_nameController.text);
-      final usernameErr = AuthValidators.validateUsername(_usernameController.text);
+      final usernameErr = AuthValidators.validateUsername(
+        _usernameController.text,
+      );
       final emailErr = AuthValidators.validateEmail(_emailController.text);
 
       if (nameErr != null ||
           usernameErr != null ||
           emailErr != null ||
           (_usernameAvailable != true && !_usernameInconclusive)) {
-        setState(() => _localError = nameErr ?? usernameErr ?? emailErr ?? _usernameMessage);
+        setState(
+          () => _localError =
+              nameErr ?? usernameErr ?? emailErr ?? _usernameMessage,
+        );
         return;
       }
 
@@ -339,14 +358,17 @@ class _AuthSheetState extends State<AuthSheet> {
         final errText = AuthLocalizations.mapError(e);
         setState(() {
           _localError = errText;
-          if (errText.contains('ইতিমধ্যে অ্যাকাউন্ট খোলা হয়েছে') || errText.contains('already registered')) {
+          if (errText.contains('ইতিমধ্যে অ্যাকাউন্ট খোলা হয়েছে') ||
+              errText.contains('already registered')) {
             _showLoginShortcut = true;
           }
         });
       }
     } else {
       // Login
-      final idErr = AuthValidators.validateIdentifier(_identifierController.text);
+      final idErr = AuthValidators.validateIdentifier(
+        _identifierController.text,
+      );
       if (idErr != null) {
         setState(() => _localError = idErr);
         return;
@@ -385,7 +407,9 @@ class _AuthSheetState extends State<AuthSheet> {
   void _populateDevCode(String code) {
     final clean = AuthLocalizations.toAsciiDigits(code);
     for (int i = 0; i < 6 && i < clean.length; i++) {
-      _otpControllers[i].text = AuthLocalizations.formatDigitForDisplay(clean[i]);
+      _otpControllers[i].text = AuthLocalizations.formatDigitForDisplay(
+        clean[i],
+      );
     }
   }
 
@@ -394,7 +418,9 @@ class _AuthSheetState extends State<AuthSheet> {
       // Paste detected: distributes multiple characters across boxes
       final clean = AuthLocalizations.toAsciiDigits(value);
       for (int i = 0; i < 6 && i < clean.length; i++) {
-        _otpControllers[i].text = AuthLocalizations.formatDigitForDisplay(clean[i]);
+        _otpControllers[i].text = AuthLocalizations.formatDigitForDisplay(
+          clean[i],
+        );
       }
       if (clean.length >= 6) {
         _otpFocusNodes[5].unfocus();
@@ -409,7 +435,9 @@ class _AuthSheetState extends State<AuthSheet> {
       // Single character entered: format display and advance
       final ascii = AuthLocalizations.toAsciiDigits(value);
       if (ascii.isNotEmpty) {
-        _otpControllers[index].text = AuthLocalizations.formatDigitForDisplay(ascii);
+        _otpControllers[index].text = AuthLocalizations.formatDigitForDisplay(
+          ascii,
+        );
       }
       if (index < 5) {
         _otpFocusNodes[index + 1].requestFocus();
@@ -422,7 +450,9 @@ class _AuthSheetState extends State<AuthSheet> {
   }
 
   String _getEnteredOtp() {
-    return _otpControllers.map((c) => AuthLocalizations.toAsciiDigits(c.text)).join();
+    return _otpControllers
+        .map((c) => AuthLocalizations.toAsciiDigits(c.text))
+        .join();
   }
 
   Future<void> _handleVerifyCode() async {
@@ -438,10 +468,7 @@ class _AuthSheetState extends State<AuthSheet> {
     bool success = false;
 
     if (_isSignup) {
-      success = await auth.verifySignupCode(
-        email: _targetEmail,
-        code: code,
-      );
+      success = await auth.verifySignupCode(email: _targetEmail, code: code);
     } else {
       success = await auth.verifyLoginCode(
         identifier: _targetEmail,
@@ -453,7 +480,11 @@ class _AuthSheetState extends State<AuthSheet> {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(_isSignup ? 'অভিনন্দন! রেজিস্ট্রেশন সফল হয়েছে।' : 'সফলভাবে লগইন হয়েছে!'),
+          content: Text(
+            _isSignup
+                ? 'অভিনন্দন! রেজিস্ট্রেশন সফল হয়েছে।'
+                : 'সফলভাবে লগইন হয়েছে!',
+          ),
           backgroundColor: AppTheme.primary,
         ),
       );
@@ -517,24 +548,45 @@ class _AuthSheetState extends State<AuthSheet> {
       builder: (ctx) => AlertDialog(
         title: Row(
           children: [
-            Icon(isOk ? Icons.check_circle : Icons.error, color: isOk ? Colors.green : Colors.red),
+            Icon(
+              isOk ? Icons.check_circle : Icons.error,
+              color: isOk ? Colors.green : Colors.red,
+            ),
             const SizedBox(width: 8),
-            Text(isOk ? 'সার্ভার সচল (Connected)' : 'কানেকশন ব্যর্থ (Failed)', style: const TextStyle(fontSize: 16)),
+            Text(
+              isOk ? 'সার্ভার সচল (Connected)' : 'কানেকশন ব্যর্থ (Failed)',
+              style: const TextStyle(fontSize: 16),
+            ),
           ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Target URL: ${res['targetUrl']}', style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+            Text(
+              'Target URL: ${res['targetUrl']}',
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+            ),
             const SizedBox(height: 8),
             if (isOk) ...[
-              Text('Status: ${res['statusCode']} OK', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green)),
+              Text(
+                'Status: ${res['statusCode']} OK',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green,
+                ),
+              ),
               Text('Latency: ${res['latencyMs']} ms'),
               Text('Database: ${res['db']}'),
               Text('Service: ${res['service']}'),
             ] else ...[
-              const Text('Error Details:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red)),
+              const Text(
+                'Error Details:',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.red,
+                ),
+              ),
               const SizedBox(height: 4),
               Container(
                 padding: const EdgeInsets.all(8),
@@ -544,7 +596,11 @@ class _AuthSheetState extends State<AuthSheet> {
                 ),
                 child: Text(
                   res['error']?.toString() ?? 'Unknown error',
-                  style: const TextStyle(fontFamily: 'monospace', fontSize: 11, color: Colors.red),
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 11,
+                    color: Colors.red,
+                  ),
                 ),
               ),
             ],
@@ -595,7 +651,9 @@ class _AuthSheetState extends State<AuthSheet> {
 
     final emailErr = AuthValidators.validateEmail(_emailController.text);
     if (emailErr != null) {
-      return _emailController.text.trim().isEmpty ? 'ইমেইল ঠিকানা লিখুন' : emailErr;
+      return _emailController.text.trim().isEmpty
+          ? 'ইমেইল ঠিকানা লিখুন'
+          : emailErr;
     }
 
     if (_usePasswordMode && _passwordController.text.length < 6) {
@@ -654,7 +712,11 @@ class _AuthSheetState extends State<AuthSheet> {
                     color: AppTheme.primaryContainer,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.menu_book_rounded, color: AppTheme.primary, size: 28),
+                  child: const Icon(
+                    Icons.menu_book_rounded,
+                    color: AppTheme.primary,
+                    size: 28,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -662,21 +724,36 @@ class _AuthSheetState extends State<AuthSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _step == 1 ? AuthLocalizations.welcomeTitle : AuthLocalizations.verifyTitle,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                        _step == 1
+                            ? AuthLocalizations.welcomeTitle
+                            : AuthLocalizations.verifyTitle,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary,
+                        ),
                       ),
                       Text(
                         _step == 1
                             ? AuthLocalizations.welcomeSubtitle
-                            : AuthLocalizations.codeSentTo(AuthValidators.maskEmail(_targetEmail)),
-                        style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+                            : AuthLocalizations.codeSentTo(
+                                AuthValidators.maskEmail(_targetEmail),
+                              ),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppTheme.textSecondary,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 IconButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close, color: AppTheme.textSecondary, size: 20),
+                  icon: const Icon(
+                    Icons.close,
+                    color: AppTheme.textSecondary,
+                    size: 20,
+                  ),
                 ),
               ],
             ),
@@ -700,7 +777,9 @@ class _AuthSheetState extends State<AuthSheet> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           decoration: BoxDecoration(
-                            color: _isSignup ? AppTheme.primary : Colors.transparent,
+                            color: _isSignup
+                                ? AppTheme.primary
+                                : Colors.transparent,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           alignment: Alignment.center,
@@ -709,7 +788,9 @@ class _AuthSheetState extends State<AuthSheet> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: _isSignup ? Colors.white : AppTheme.textSecondary,
+                              color: _isSignup
+                                  ? Colors.white
+                                  : AppTheme.textSecondary,
                             ),
                           ),
                         ),
@@ -724,7 +805,9 @@ class _AuthSheetState extends State<AuthSheet> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           decoration: BoxDecoration(
-                            color: !_isSignup ? AppTheme.primary : Colors.transparent,
+                            color: !_isSignup
+                                ? AppTheme.primary
+                                : Colors.transparent,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           alignment: Alignment.center,
@@ -733,7 +816,9 @@ class _AuthSheetState extends State<AuthSheet> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: !_isSignup ? Colors.white : AppTheme.textSecondary,
+                              color: !_isSignup
+                                  ? Colors.white
+                                  : AppTheme.textSecondary,
                             ),
                           ),
                         ),
@@ -760,12 +845,20 @@ class _AuthSheetState extends State<AuthSheet> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.error_outline, color: Color(0xFFB91C1C), size: 18),
+                        const Icon(
+                          Icons.error_outline,
+                          color: Color(0xFFB91C1C),
+                          size: 18,
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             _localError ?? auth.errorMessage ?? '',
-                            style: const TextStyle(color: Color(0xFFB91C1C), fontSize: 12, height: 1.4),
+                            style: const TextStyle(
+                              color: Color(0xFFB91C1C),
+                              fontSize: 12,
+                              height: 1.4,
+                            ),
                           ),
                         ),
                       ],
@@ -778,15 +871,24 @@ class _AuthSheetState extends State<AuthSheet> {
                           onPressed: () {
                             setState(() {
                               _isSignup = false;
-                              _identifierController.text = _emailController.text;
+                              _identifierController.text =
+                                  _emailController.text;
                               _localError = null;
                               _showLoginShortcut = false;
                             });
                           },
-                          icon: const Icon(Icons.login, size: 16, color: AppTheme.primary),
+                          icon: const Icon(
+                            Icons.login,
+                            size: 16,
+                            color: AppTheme.primary,
+                          ),
                           label: Text(
                             AuthLocalizations.tabLogin,
-                            style: const TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold, fontSize: 12),
+                            style: const TextStyle(
+                              color: AppTheme.primary,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                       ),
@@ -808,7 +910,10 @@ class _AuthSheetState extends State<AuthSheet> {
                   decoration: InputDecoration(
                     labelText: AuthLocalizations.fullNameLabel,
                     hintText: AuthLocalizations.fullNameHint,
-                    prefixIcon: const Icon(Icons.badge_outlined, color: AppTheme.primary),
+                    prefixIcon: const Icon(
+                      Icons.badge_outlined,
+                      color: AppTheme.primary,
+                    ),
                   ),
                   onChanged: (_) => setState(() {}),
                 ),
@@ -822,27 +927,39 @@ class _AuthSheetState extends State<AuthSheet> {
                   decoration: InputDecoration(
                     labelText: AuthLocalizations.usernameLabel,
                     hintText: AuthLocalizations.usernameHint,
-                    prefixIcon: const Icon(Icons.alternate_email, color: AppTheme.primary),
+                    prefixIcon: const Icon(
+                      Icons.alternate_email,
+                      color: AppTheme.primary,
+                    ),
                     suffixIcon: _isCheckingUsername
                         ? const Padding(
                             padding: EdgeInsets.all(12),
                             child: SizedBox(
                               width: 16,
                               height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primary),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppTheme.primary,
+                              ),
                             ),
                           )
                         : _usernameInconclusive
-                            ? IconButton(
-                                icon: const Icon(Icons.warning_amber_rounded, color: Color(0xFFD97706)),
-                                tooltip: AuthLocalizations.retryCheck,
-                                onPressed: _retryUsernameCheck,
-                              )
-                            : _usernameAvailable == true
-                                ? const Icon(Icons.check_circle_rounded, color: Colors.green)
-                                : _usernameAvailable == false
-                                    ? const Icon(Icons.cancel_rounded, color: Colors.red)
-                                    : null,
+                        ? IconButton(
+                            icon: const Icon(
+                              Icons.warning_amber_rounded,
+                              color: Color(0xFFD97706),
+                            ),
+                            tooltip: AuthLocalizations.retryCheck,
+                            onPressed: _retryUsernameCheck,
+                          )
+                        : _usernameAvailable == true
+                        ? const Icon(
+                            Icons.check_circle_rounded,
+                            color: Colors.green,
+                          )
+                        : _usernameAvailable == false
+                        ? const Icon(Icons.cancel_rounded, color: Colors.red)
+                        : null,
                   ),
                   onChanged: _onUsernameChanged,
                 ),
@@ -855,7 +972,11 @@ class _AuthSheetState extends State<AuthSheet> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         if (_usernameInconclusive) ...[
-                          const Icon(Icons.warning_amber_rounded, size: 14, color: Color(0xFFD97706)),
+                          const Icon(
+                            Icons.warning_amber_rounded,
+                            size: 14,
+                            color: Color(0xFFD97706),
+                          ),
                           const SizedBox(width: 4),
                         ],
                         Expanded(
@@ -866,8 +987,8 @@ class _AuthSheetState extends State<AuthSheet> {
                               color: _usernameInconclusive
                                   ? const Color(0xFFB45309)
                                   : _usernameAvailable == true
-                                      ? Colors.green.shade700
-                                      : Colors.red.shade700,
+                                  ? Colors.green.shade700
+                                  : Colors.red.shade700,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -877,11 +998,18 @@ class _AuthSheetState extends State<AuthSheet> {
                             onTap: _retryUsernameCheck,
                             borderRadius: BorderRadius.circular(4),
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 2,
+                              ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(Icons.refresh, size: 13, color: AppTheme.primary),
+                                  const Icon(
+                                    Icons.refresh,
+                                    size: 13,
+                                    color: AppTheme.primary,
+                                  ),
                                   const SizedBox(width: 2),
                                   Text(
                                     AuthLocalizations.retryCheck,
@@ -900,7 +1028,9 @@ class _AuthSheetState extends State<AuthSheet> {
                     ),
                   ),
                 ],
-                if (kDebugMode && _usernameTechnicalError != null && !_isCheckingUsername)
+                if (kDebugMode &&
+                    _usernameTechnicalError != null &&
+                    !_isCheckingUsername)
                   Padding(
                     padding: const EdgeInsets.only(top: 3, left: 14, right: 14),
                     child: Text(
@@ -924,14 +1054,25 @@ class _AuthSheetState extends State<AuthSheet> {
                       children: [
                         Text(
                           AuthLocalizations.suggestionsLabel,
-                          style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppTheme.textSecondary,
+                          ),
                         ),
                         ..._usernameSuggestions.map(
                           (suggestion) => ActionChip(
-                            label: Text(suggestion, style: const TextStyle(fontSize: 11, color: AppTheme.primary)),
-                            backgroundColor: AppTheme.primaryContainer.withValues(alpha: 0.5),
+                            label: Text(
+                              suggestion,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppTheme.primary,
+                              ),
+                            ),
+                            backgroundColor: AppTheme.primaryContainer
+                                .withValues(alpha: 0.5),
                             padding: EdgeInsets.zero,
-                            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
                             onPressed: () {
                               _usernameController.text = suggestion;
                               _onUsernameChanged(suggestion);
@@ -953,7 +1094,10 @@ class _AuthSheetState extends State<AuthSheet> {
                   decoration: InputDecoration(
                     labelText: AuthLocalizations.emailLabel,
                     hintText: AuthLocalizations.emailHint,
-                    prefixIcon: const Icon(Icons.email_outlined, color: AppTheme.primary),
+                    prefixIcon: const Icon(
+                      Icons.email_outlined,
+                      color: AppTheme.primary,
+                    ),
                   ),
                   onChanged: (_) => setState(() {}),
                   onSubmitted: (_) {
@@ -967,16 +1111,26 @@ class _AuthSheetState extends State<AuthSheet> {
                 TextField(
                   controller: _identifierController,
                   keyboardType: TextInputType.emailAddress,
-                  textInputAction: _usePasswordMode ? TextInputAction.next : TextInputAction.done,
-                  autofillHints: const [AutofillHints.username, AutofillHints.email],
+                  textInputAction: _usePasswordMode
+                      ? TextInputAction.next
+                      : TextInputAction.done,
+                  autofillHints: const [
+                    AutofillHints.username,
+                    AutofillHints.email,
+                  ],
                   decoration: InputDecoration(
                     labelText: AuthLocalizations.loginIdentifierLabel,
                     hintText: AuthLocalizations.loginIdentifierHint,
-                    prefixIcon: const Icon(Icons.person_outline, color: AppTheme.primary),
+                    prefixIcon: const Icon(
+                      Icons.person_outline,
+                      color: AppTheme.primary,
+                    ),
                   ),
                   onChanged: (_) => setState(() {}),
                   onSubmitted: (_) {
-                    if (!_usePasswordMode && isSignupButtonEnabled && !auth.isLoading) {
+                    if (!_usePasswordMode &&
+                        isSignupButtonEnabled &&
+                        !auth.isLoading) {
                       _handleSendCode();
                     }
                   },
@@ -992,13 +1146,19 @@ class _AuthSheetState extends State<AuthSheet> {
                   decoration: InputDecoration(
                     labelText: 'পাসওয়ার্ড *',
                     hintText: 'কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড',
-                    prefixIcon: const Icon(Icons.lock_outline, color: AppTheme.primary),
+                    prefixIcon: const Icon(
+                      Icons.lock_outline,
+                      color: AppTheme.primary,
+                    ),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        _obscurePassword
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                         color: AppTheme.textSecondary,
                       ),
-                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                      onPressed: () =>
+                          setState(() => _obscurePassword = !_obscurePassword),
                     ),
                   ),
                   onChanged: (_) => setState(() {}),
@@ -1018,19 +1178,27 @@ class _AuthSheetState extends State<AuthSheet> {
                     : null,
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 child: auth.isLoading
                     ? const SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
                     : Text(
                         _usePasswordMode
                             ? (_isSignup ? 'অ্যাকাউন্ট তৈরি করুন' : 'লগইন করুন')
                             : AuthLocalizations.sendCodeBtn,
-                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
               ),
               const SizedBox(height: 6),
@@ -1043,7 +1211,11 @@ class _AuthSheetState extends State<AuthSheet> {
                   _usePasswordMode
                       ? 'অথবা ইমেইল কোড (OTP) দিয়ে ${_isSignup ? "সাইন আপ" : "লগইন"} করুন'
                       : 'অথবা পাসওয়ার্ড দিয়ে ${_isSignup ? "সাইন আপ" : "লগইন"} করুন',
-                  style: const TextStyle(fontSize: 12, color: AppTheme.primary, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTheme.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
 
@@ -1072,11 +1244,17 @@ class _AuthSheetState extends State<AuthSheet> {
                 decoration: BoxDecoration(
                   color: AppTheme.primaryContainer.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
+                  border: Border.all(
+                    color: AppTheme.primary.withValues(alpha: 0.2),
+                  ),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.mark_email_read_outlined, color: AppTheme.primary, size: 22),
+                    const Icon(
+                      Icons.mark_email_read_outlined,
+                      color: AppTheme.primary,
+                      size: 22,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
@@ -1084,11 +1262,20 @@ class _AuthSheetState extends State<AuthSheet> {
                         children: [
                           Text(
                             AuthValidators.maskEmail(_targetEmail),
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.textPrimary),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              color: AppTheme.textPrimary,
+                            ),
                           ),
                           Text(
-                            !_isSignup ? AuthLocalizations.genericLoginNotice : 'ইমেইল ইনবক্স চেক করুন',
-                            style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                            !_isSignup
+                                ? AuthLocalizations.genericLoginNotice
+                                : 'ইমেইল ইনবক্স চেক করুন',
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: AppTheme.textSecondary,
+                            ),
                           ),
                         ],
                       ),
@@ -1100,7 +1287,11 @@ class _AuthSheetState extends State<AuthSheet> {
                       },
                       child: Text(
                         AuthLocalizations.changeEmail,
-                        style: const TextStyle(fontSize: 11, color: AppTheme.primary, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppTheme.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ],
@@ -1130,20 +1321,33 @@ class _AuthSheetState extends State<AuthSheet> {
                         focusNode: _otpFocusNodes[index],
                         keyboardType: TextInputType.number,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
-                        maxLength: 6, // Allows paste of up to 6 digits in single field
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary,
+                        ),
+                        maxLength:
+                            6, // Allows paste of up to 6 digits in single field
                         decoration: InputDecoration(
                           counterText: '',
-                          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 12,
+                          ),
                           filled: true,
                           fillColor: const Color(0xFFF8FAFC),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: Color(0xFFCBD5E1), width: 1.5),
+                            borderSide: const BorderSide(
+                              color: Color(0xFFCBD5E1),
+                              width: 1.5,
+                            ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: AppTheme.primary, width: 2),
+                            borderSide: const BorderSide(
+                              color: AppTheme.primary,
+                              width: 2,
+                            ),
                           ),
                         ),
                         onChanged: (val) => _onOtpDigitChanged(index, val),
@@ -1160,28 +1364,43 @@ class _AuthSheetState extends State<AuthSheet> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.timer_outlined, size: 16, color: AppTheme.textSecondary),
+                      const Icon(
+                        Icons.timer_outlined,
+                        size: 16,
+                        color: AppTheme.textSecondary,
+                      ),
                       const SizedBox(width: 4),
                       Text(
-                        AuthLocalizations.timerDisplay(_expirySeconds ~/ 60, _expirySeconds % 60),
+                        AuthLocalizations.timerDisplay(
+                          _expirySeconds ~/ 60,
+                          _expirySeconds % 60,
+                        ),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: _expirySeconds < 60 ? Colors.red : AppTheme.textSecondary,
+                          color: _expirySeconds < 60
+                              ? Colors.red
+                              : AppTheme.textSecondary,
                         ),
                       ),
                     ],
                   ),
                   TextButton(
-                    onPressed: (_resendCooldownSeconds == 0 && !auth.isLoading) ? _handleSendCode : null,
+                    onPressed: (_resendCooldownSeconds == 0 && !auth.isLoading)
+                        ? _handleSendCode
+                        : null,
                     child: Text(
                       _resendCooldownSeconds > 0
-                          ? AuthLocalizations.resendInSeconds(_resendCooldownSeconds)
+                          ? AuthLocalizations.resendInSeconds(
+                              _resendCooldownSeconds,
+                            )
                           : AuthLocalizations.resendCodeBtn,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: _resendCooldownSeconds == 0 ? AppTheme.primary : AppTheme.textSecondary,
+                        color: _resendCooldownSeconds == 0
+                            ? AppTheme.primary
+                            : AppTheme.textSecondary,
                       ),
                     ),
                   ),
@@ -1194,17 +1413,25 @@ class _AuthSheetState extends State<AuthSheet> {
                 onPressed: auth.isLoading ? null : _handleVerifyCode,
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 child: auth.isLoading
                     ? const SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
                     : Text(
                         AuthLocalizations.verifyAndEnterBtn,
-                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
               ),
 
@@ -1214,7 +1441,11 @@ class _AuthSheetState extends State<AuthSheet> {
                 Center(
                   child: Text(
                     '⚡ স্যান্ডবক্স কোড: $_devCode (Dev Mode)',
-                    style: const TextStyle(fontSize: 11, color: Colors.deepPurple, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Colors.deepPurple,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],
@@ -1231,16 +1462,28 @@ class _AuthSheetState extends State<AuthSheet> {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: auth.isLoading ? null : _handleServerConnectivityTest,
-                      icon: const Icon(Icons.network_check, size: 16, color: AppTheme.primary),
+                      onPressed: auth.isLoading
+                          ? null
+                          : _handleServerConnectivityTest,
+                      icon: const Icon(
+                        Icons.network_check,
+                        size: 16,
+                        color: AppTheme.primary,
+                      ),
                       label: const Text(
                         'সার্ভার টেস্ট',
-                        style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold, fontSize: 11),
+                        style: TextStyle(
+                          color: AppTheme.primary,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 11,
+                        ),
                       ),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         side: const BorderSide(color: AppTheme.primary),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                     ),
                   ),
@@ -1248,15 +1491,25 @@ class _AuthSheetState extends State<AuthSheet> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: auth.isLoading ? null : _handleQuickDevLogin,
-                      icon: const Icon(Icons.flash_on, size: 16, color: AppTheme.accent),
+                      icon: const Icon(
+                        Icons.flash_on,
+                        size: 16,
+                        color: AppTheme.accent,
+                      ),
                       label: Text(
                         AuthLocalizations.quickDevLogin,
-                        style: const TextStyle(color: AppTheme.textPrimary, fontWeight: FontWeight.bold, fontSize: 11),
+                        style: const TextStyle(
+                          color: AppTheme.textPrimary,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 11,
+                        ),
                       ),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         side: const BorderSide(color: Color(0xFFCBD5E1)),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                     ),
                   ),
@@ -1265,10 +1518,17 @@ class _AuthSheetState extends State<AuthSheet> {
               const SizedBox(height: 4),
               TextButton.icon(
                 onPressed: () => ServerConfigDialog.show(context),
-                icon: const Icon(Icons.settings_ethernet, size: 14, color: AppTheme.textSecondary),
+                icon: const Icon(
+                  Icons.settings_ethernet,
+                  size: 14,
+                  color: AppTheme.textSecondary,
+                ),
                 label: Text(
                   '${AuthLocalizations.serverConfig} (${ApiClient.baseUrl})',
-                  style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppTheme.textSecondary,
+                  ),
                 ),
               ),
             ],

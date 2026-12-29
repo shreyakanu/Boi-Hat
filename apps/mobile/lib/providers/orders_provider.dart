@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../core/api_client.dart';
 import '../data/models/order_model.dart';
 
@@ -21,7 +22,9 @@ class OrdersProvider extends ChangeNotifier {
       if (res is List) {
         _orders = res.map((o) => OrderModel.fromJson(o)).toList();
       } else if (res is Map && res['items'] is List) {
-        _orders = (res['items'] as List).map((o) => OrderModel.fromJson(o)).toList();
+        _orders = (res['items'] as List)
+            .map((o) => OrderModel.fromJson(o))
+            .toList();
       }
       _isLoading = false;
       notifyListeners();
@@ -88,4 +91,3 @@ class OrdersProvider extends ChangeNotifier {
     }
   }
 }
-

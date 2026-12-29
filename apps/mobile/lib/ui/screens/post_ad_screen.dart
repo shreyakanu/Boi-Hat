@@ -1,7 +1,9 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/app_theme.dart';
 import '../../core/upload_helper.dart';
 import '../../providers/auth_provider.dart';
@@ -23,7 +25,8 @@ class _PostAdScreenState extends State<PostAdScreen> {
   final TextEditingController _titleEnController = TextEditingController();
   final TextEditingController _authorController = TextEditingController();
   final TextEditingController _priceController = TextEditingController();
-  final TextEditingController _originalPriceController = TextEditingController();
+  final TextEditingController _originalPriceController =
+      TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
@@ -93,7 +96,10 @@ class _PostAdScreenState extends State<PostAdScreen> {
       return;
     }
     try {
-      final picked = await _picker.pickImage(source: ImageSource.camera, imageQuality: 90);
+      final picked = await _picker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: 90,
+      );
       if (picked == null) return;
       setState(() {
         _selectedPhotos.add(File(picked.path));
@@ -101,7 +107,9 @@ class _PostAdScreenState extends State<PostAdScreen> {
       });
     } catch (_) {
       if (mounted) {
-        setState(() => _photoError = 'ক্যামেরা চালু করা যায়নি। অনুমতি চেক করুন।');
+        setState(
+          () => _photoError = 'ক্যামেরা চালু করা যায়নি। অনুমতি চেক করুন।',
+        );
       }
     }
   }
@@ -117,16 +125,25 @@ class _PostAdScreenState extends State<PostAdScreen> {
 
   String _friendlyErrorMessage(Object error) {
     final raw = error.toString().toLowerCase();
-    if (raw.contains('401') || raw.contains('unauthorized') || raw.contains('লগইন')) {
+    if (raw.contains('401') ||
+        raw.contains('unauthorized') ||
+        raw.contains('লগইন')) {
       return 'সেশন শেষ হয়েছে। অনুগ্রহ করে আবার সাইন ইন করুন।';
     }
-    if (raw.contains('413') || raw.contains('too large') || raw.contains('৫ মেগাবাইট')) {
+    if (raw.contains('413') ||
+        raw.contains('too large') ||
+        raw.contains('৫ মেগাবাইট')) {
       return 'ছবির সাইজ ৫ মেগাবাইটের বেশি হতে পারবে না।';
     }
-    if (raw.contains('503') || raw.contains('cloudinary') || raw.contains('unavailable')) {
+    if (raw.contains('503') ||
+        raw.contains('cloudinary') ||
+        raw.contains('unavailable')) {
       return 'ছবি আপলোড সার্ভিস সাময়িকভাবে ব্যস্ত আছে। একটু পর চেষ্টা করুন।';
     }
-    if (raw.contains('socket') || raw.contains('timeout') || raw.contains('network') || raw.contains('সংযোগ')) {
+    if (raw.contains('socket') ||
+        raw.contains('timeout') ||
+        raw.contains('network') ||
+        raw.contains('সংযোগ')) {
       return 'ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।';
     }
     if (raw.contains('minimum') && raw.contains('5')) {
@@ -184,7 +201,10 @@ class _PostAdScreenState extends State<PostAdScreen> {
         },
       );
 
-      final imageUrls = uploaded.map((u) => u.url).where((u) => u.isNotEmpty).toList();
+      final imageUrls = uploaded
+          .map((u) => u.url)
+          .where((u) => u.isNotEmpty)
+          .toList();
       if (imageUrls.length < _minRequiredPhotos) {
         throw Exception('images upload incomplete');
       }
@@ -227,9 +247,8 @@ class _PostAdScreenState extends State<PostAdScreen> {
           _isSubmitting = false;
           _uploadProgress = 0;
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(_friendlyErrorMessage(e))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_friendlyErrorMessage(e))));
       }
     }
   }
@@ -248,7 +267,11 @@ class _PostAdScreenState extends State<PostAdScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.lock_outline, size: 64, color: AppTheme.primary),
+                const Icon(
+                  Icons.lock_outline,
+                  size: 64,
+                  color: AppTheme.primary,
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'বিজ্ঞাপন দিতে সাইন ইন করুন',
@@ -278,9 +301,7 @@ class _PostAdScreenState extends State<PostAdScreen> {
         : null;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('বই বিক্রি করুন (বিজ্ঞাপন পোস্ট)'),
-      ),
+      appBar: AppBar(title: const Text('বই বিক্রি করুন (বিজ্ঞাপন পোস্ট)')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -297,7 +318,9 @@ class _PostAdScreenState extends State<PostAdScreen> {
                   hintText: 'যেমন: চাঁদের পাহাড়, সঞ্চয়িতা',
                   prefixIcon: Icon(Icons.book, color: AppTheme.primary),
                 ),
-                validator: (val) => val == null || val.trim().isEmpty ? 'বইয়ের নাম লিখুন' : null,
+                validator: (val) => val == null || val.trim().isEmpty
+                    ? 'বইয়ের নাম লিখুন'
+                    : null,
               ),
               const SizedBox(height: 16),
 
@@ -307,7 +330,10 @@ class _PostAdScreenState extends State<PostAdScreen> {
                 decoration: const InputDecoration(
                   labelText: 'বইয়ের ইংরেজি নাম (ঐচ্ছিক)',
                   hintText: 'যেমন: Chander Pahar',
-                  prefixIcon: Icon(Icons.translate, color: AppTheme.textSecondary),
+                  prefixIcon: Icon(
+                    Icons.translate,
+                    color: AppTheme.textSecondary,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -320,7 +346,9 @@ class _PostAdScreenState extends State<PostAdScreen> {
                   hintText: 'যেমন: বিভূতিভূষণ বন্দ্যোপাধ্যায়',
                   prefixIcon: Icon(Icons.person, color: AppTheme.primary),
                 ),
-                validator: (val) => val == null || val.trim().isEmpty ? 'লেখকের নাম লিখুন' : null,
+                validator: (val) => val == null || val.trim().isEmpty
+                    ? 'লেখকের নাম লিখুন'
+                    : null,
               ),
               const SizedBox(height: 16),
 
@@ -332,18 +360,20 @@ class _PostAdScreenState extends State<PostAdScreen> {
                   prefixIcon: Icon(Icons.category, color: AppTheme.primary),
                 ),
                 items: categories.map((c) {
-                  return DropdownMenuItem(
-                    value: c.id,
-                    child: Text(c.nameBn),
-                  );
+                  return DropdownMenuItem(value: c.id, child: Text(c.nameBn));
                 }).toList(),
-                validator: (val) => val == null || val.isEmpty ? 'একটি ক্যাটাগরি নির্বাচন করুন' : null,
+                validator: (val) => val == null || val.isEmpty
+                    ? 'একটি ক্যাটাগরি নির্বাচন করুন'
+                    : null,
                 onChanged: (val) => setState(() => _selectedCategoryId = val),
               ),
               const SizedBox(height: 16),
 
               // Condition Chips (lowercase enum values)
-              const Text('বইয়ের অবস্থা (Condition) *', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+              const Text(
+                'বইয়ের অবস্থা (Condition) *',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+              ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -371,7 +401,8 @@ class _PostAdScreenState extends State<PostAdScreen> {
                     label: const Text('মোটামুটি'),
                     selected: _condition == 'acceptable',
                     selectedColor: AppTheme.primaryContainer,
-                    onSelected: (_) => setState(() => _condition = 'acceptable'),
+                    onSelected: (_) =>
+                        setState(() => _condition = 'acceptable'),
                   ),
                 ],
               ),
@@ -387,12 +418,17 @@ class _PostAdScreenState extends State<PostAdScreen> {
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       decoration: const InputDecoration(
                         labelText: 'বিক্রয় মূল্য (৳) *',
-                        prefixIcon: Icon(Icons.attach_money, color: AppTheme.primary),
+                        prefixIcon: Icon(
+                          Icons.attach_money,
+                          color: AppTheme.primary,
+                        ),
                       ),
                       validator: (val) {
-                        if (val == null || val.trim().isEmpty) return 'মূল্য দিন';
+                        if (val == null || val.trim().isEmpty)
+                          return 'মূল্য দিন';
                         final parsed = double.tryParse(val.trim());
-                        if (parsed == null || parsed < 1) return 'সঠিক সংখ্যা দিন';
+                        if (parsed == null || parsed < 1)
+                          return 'সঠিক সংখ্যা দিন';
                         return null;
                       },
                     ),
@@ -404,7 +440,10 @@ class _PostAdScreenState extends State<PostAdScreen> {
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
                         labelText: 'গায়ের দাম (৳)',
-                        prefixIcon: Icon(Icons.price_change_outlined, color: AppTheme.textSecondary),
+                        prefixIcon: Icon(
+                          Icons.price_change_outlined,
+                          color: AppTheme.textSecondary,
+                        ),
                       ),
                     ),
                   ),
@@ -414,8 +453,14 @@ class _PostAdScreenState extends State<PostAdScreen> {
 
               // Rare Book Switch
               SwitchListTile(
-                title: const Text('এটি কি দুর্লভ বা অ্যান্টিক বই?', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                subtitle: const Text('দুর্লভ বইয়ের ক্ষেত্রে কমপক্ষে ৫টি ছবি (প্রচ্ছদ, বাঁধাই ও পাতা) দিতে হবে।', style: TextStyle(fontSize: 11)),
+                title: const Text(
+                  'এটি কি দুর্লভ বা অ্যান্টিক বই?',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                ),
+                subtitle: const Text(
+                  'দুর্লভ বইয়ের ক্ষেত্রে কমপক্ষে ৫টি ছবি (প্রচ্ছদ, বাঁধাই ও পাতা) দিতে হবে।',
+                  style: TextStyle(fontSize: 11),
+                ),
                 value: _isRare,
                 activeThumbColor: AppTheme.accent,
                 onChanged: (val) => setState(() {
@@ -433,7 +478,10 @@ class _PostAdScreenState extends State<PostAdScreen> {
                 children: [
                   Text(
                     'বইয়ের ছবি * (কমপক্ষে $_minRequiredPhotosটি, সর্বোচ্চ $_maxPhotosটি)',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
                   ),
                   Text(
                     '${_selectedPhotos.length}/$_maxPhotos',
@@ -498,14 +546,20 @@ class _PostAdScreenState extends State<PostAdScreen> {
                             top: 4,
                             right: 4,
                             child: GestureDetector(
-                              onTap: _isSubmitting ? null : () => _removePhoto(index),
+                              onTap: _isSubmitting
+                                  ? null
+                                  : () => _removePhoto(index),
                               child: Container(
                                 padding: const EdgeInsets.all(2),
                                 decoration: const BoxDecoration(
                                   color: Colors.black87,
                                   shape: BoxShape.circle,
                                 ),
-                                child: const Icon(Icons.close, color: Colors.white, size: 14),
+                                child: const Icon(
+                                  Icons.close,
+                                  color: Colors.white,
+                                  size: 14,
+                                ),
                               ),
                             ),
                           ),
@@ -525,8 +579,9 @@ class _PostAdScreenState extends State<PostAdScreen> {
                   labelText: 'বিস্তারিত বিবরণ *',
                   hintText: 'বইয়ের ভেতরের কোনো দাগ, পাতা ছেঁড়া বা বিশেষ কোনো তথ্য থাকলে লিখুন...',
                 ),
-                validator: (val) =>
-                    val == null || val.trim().isEmpty ? 'বইয়ের বিস্তারিত বিবরণ লিখুন' : null,
+                validator: (val) => val == null || val.trim().isEmpty
+                    ? 'বইয়ের বিস্তারিত বিবরণ লিখুন'
+                    : null,
               ),
               const SizedBox(height: 24),
 
@@ -548,9 +603,15 @@ class _PostAdScreenState extends State<PostAdScreen> {
                     ? const SizedBox(
                         width: 24,
                         height: 24,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
-                    : const Text('বিজ্ঞাপন প্রকাশ করুন', style: TextStyle(fontSize: 16)),
+                    : const Text(
+                        'বিজ্ঞাপন প্রকাশ করুন',
+                        style: TextStyle(fontSize: 16),
+                      ),
               ),
               const SizedBox(height: 32),
             ],

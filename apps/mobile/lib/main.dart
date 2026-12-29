@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+
 import 'core/api_client.dart';
 import 'core/app_theme.dart';
 import 'providers/auth_provider.dart';
@@ -71,9 +72,13 @@ class BoiHatApp extends StatelessWidget {
                       child: Material(
                         color: Colors.transparent,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF1E293B).withValues(alpha: 0.95),
+                            color: const Color(0xFF1E293B)
+                                .withValues(alpha: 0.95),
                             borderRadius: BorderRadius.circular(8),
                             boxShadow: [
                               BoxShadow(
@@ -90,7 +95,9 @@ class BoiHatApp extends StatelessWidget {
                                 height: 16,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF34D399)),
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    Color(0xFF34D399),
+                                  ),
                                 ),
                               ),
                               SizedBox(width: 12),

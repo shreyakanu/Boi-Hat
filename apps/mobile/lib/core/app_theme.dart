@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   static const Color primary = Color(0xFF059669); // Emerald 600
   static const Color primaryDark = Color(0xFF047857); // Emerald 700
   static const Color primaryLight = Color(0xFF10B981); // Emerald 500
   static const Color primaryContainer = Color(0xFFD1FAE5); // Emerald 100
-  
+
   static const Color accent = Color(0xFFD97706); // Amber 600
   static const Color background = Color(0xFFF8FAFC); // Slate 50
   static const Color surface = Colors.white;
@@ -59,7 +59,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: const Color(0xFFF1F5F9),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 12,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,

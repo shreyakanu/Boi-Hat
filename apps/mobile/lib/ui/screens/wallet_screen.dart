@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/app_theme.dart';
 import '../../core/formatters.dart';
 import '../../providers/auth_provider.dart';
@@ -61,112 +62,147 @@ class _WalletScreenState extends State<WalletScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'টাকা উত্তোলন (Payout Request)',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'টাকা উত্তোলন (Payout Request)',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: () => Navigator.of(context).pop(),
+                          ),
+                        ],
                       ),
-                      IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: () => Navigator.of(context).pop(),
-                      ),
-                    ],
-                  ),
-                  const Divider(),
-                  const SizedBox(height: 8),
+                      const Divider(),
+                      const SizedBox(height: 8),
 
-                  // Method Selection
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ChoiceChip(
-                          label: const Text('বিকাশ (bKash)'),
-                          selected: method == 'BKASH',
-                          selectedColor: AppTheme.primaryContainer,
-                          onSelected: (_) => setModalState(() => method = 'BKASH'),
+                      // Method Selection
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ChoiceChip(
+                              label: const Text('বিকাশ (bKash)'),
+                              selected: method == 'BKASH',
+                              selectedColor: AppTheme.primaryContainer,
+                              onSelected: (_) =>
+                                  setModalState(() => method = 'BKASH'),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: ChoiceChip(
+                              label: const Text('নগদ (Nagad)'),
+                              selected: method == 'NAGAD',
+                              selectedColor: AppTheme.primaryContainer,
+                              onSelected: (_) =>
+                                  setModalState(() => method = 'NAGAD'),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+
+                      TextField(
+                        controller: amountController,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(
+                          labelText: 'উত্তোলনের পরিমাণ (৳)',
+                          hintText: 'যেমন: ৫০০',
+                          prefixIcon: Icon(
+                            Icons.money,
+                            color: AppTheme.primary,
+                          ),
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: ChoiceChip(
-                          label: const Text('নগদ (Nagad)'),
-                          selected: method == 'NAGAD',
-                          selectedColor: AppTheme.primaryContainer,
-                          onSelected: (_) => setModalState(() => method = 'NAGAD'),
+                      const SizedBox(height: 16),
+
+                      TextField(
+                        controller: accountController,
+                        keyboardType: TextInputType.phone,
+                        decoration: InputDecoration(
+                          labelText: '$method মোবাইল নম্বর',
+                          hintText: '01XXXXXXXXX',
+                          prefixIcon: const Icon(
+                            Icons.phone_android,
+                            color: AppTheme.primary,
+                          ),
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
+                      const SizedBox(height: 20),
 
-                  TextField(
-                    controller: amountController,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'উত্তোলনের পরিমাণ (৳)',
-                      hintText: 'যেমন: ৫০০',
-                      prefixIcon: Icon(Icons.money, color: AppTheme.primary),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  TextField(
-                    controller: accountController,
-                    keyboardType: TextInputType.phone,
-                    decoration: InputDecoration(
-                      labelText: '$method মোবাইল নম্বর',
-                      hintText: '01XXXXXXXXX',
-                      prefixIcon: const Icon(Icons.phone_android, color: AppTheme.primary),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-
-                  ElevatedButton(
-                    onPressed: isSubmitting
-                        ? null
-                        : () async {
-                            final amt = double.tryParse(amountController.text.trim()) ?? 0;
-                            final acc = accountController.text.trim();
-                            if (amt <= 0 || acc.isEmpty) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('সঠিক পরিমাণ ও অ্যাকাউন্ট নম্বর দিন')),
-                              );
-                              return;
-                            }
-                            setModalState(() => isSubmitting = true);
-                            final nav = Navigator.of(ctx);
-                            final messenger = ScaffoldMessenger.of(ctx);
-                            try {
-                              final walletProvider = Provider.of<WalletProvider>(context, listen: false);
-                              await walletProvider.requestPayout(
-                                amount: amt,
-                                method: method,
-                                accountNumber: acc,
-                              );
-                              nav.pop();
-                              messenger.showSnackBar(
-                                const SnackBar(
-                                  content: Text('উত্তোলনের আবেদন গৃহীত হয়েছে! ২৪ ঘণ্টার মধ্যে টাকা পৌঁছাবে।'),
-                                  backgroundColor: AppTheme.primary,
+                      ElevatedButton(
+                        onPressed: isSubmitting
+                            ? null
+                            : () async {
+                                final amt =
+                                    double.tryParse(
+                                      amountController.text.trim(),
+                                    ) ??
+                                    0;
+                                final acc = accountController.text.trim();
+                                if (amt <= 0 || acc.isEmpty) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'সঠিক পরিমাণ ও অ্যাকাউন্ট নম্বর দিন',
+                                      ),
+                                    ),
+                                  );
+                                  return;
+                                }
+                                setModalState(() => isSubmitting = true);
+                                final nav = Navigator.of(ctx);
+                                final messenger = ScaffoldMessenger.of(ctx);
+                                try {
+                                  final walletProvider =
+                                      Provider.of<WalletProvider>(
+                                        context,
+                                        listen: false,
+                                      );
+                                  await walletProvider.requestPayout(
+                                    amount: amt,
+                                    method: method,
+                                    accountNumber: acc,
+                                  );
+                                  nav.pop();
+                                  messenger.showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'উত্তোলনের আবেদন গৃহীত হয়েছে! ২৪ ঘণ্টার মধ্যে টাকা পৌঁছাবে।',
+                                      ),
+                                      backgroundColor: AppTheme.primary,
+                                    ),
+                                  );
+                                } catch (e) {
+                                  setModalState(() => isSubmitting = false);
+                                  messenger.showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        e.toString().replaceAll(
+                                          'Exception: ',
+                                          '',
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                        child: isSubmitting
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
                                 ),
-                              );
-                            } catch (e) {
-                              setModalState(() => isSubmitting = false);
-                              messenger.showSnackBar(
-                                SnackBar(content: Text(e.toString().replaceAll('Exception: ', ''))),
-                              );
-                            }
-                          },
-                    child: isSubmitting
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                          )
-                        : const Text('অনুরোধ নিশ্চিত করুন'),
-                  ),
+                              )
+                            : const Text('অনুরোধ নিশ্চিত করুন'),
+                      ),
                     ],
                   ),
                 ),
@@ -192,7 +228,11 @@ class _WalletScreenState extends State<WalletScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.account_balance_wallet_outlined, size: 64, color: AppTheme.primary),
+                const Icon(
+                  Icons.account_balance_wallet_outlined,
+                  size: 64,
+                  color: AppTheme.primary,
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'ওয়ালেট দেখতে সাইন ইন করুন',
@@ -224,7 +264,10 @@ class _WalletScreenState extends State<WalletScreen> {
         actions: [
           if (kDebugMode)
             IconButton(
-              icon: const Icon(Icons.settings_ethernet, color: AppTheme.primary),
+              icon: const Icon(
+                Icons.settings_ethernet,
+                color: AppTheme.primary,
+              ),
               tooltip: 'সার্ভার আইপি কনফিগারেশন',
               onPressed: () => ServerConfigDialog.show(context),
             ),
@@ -259,7 +302,11 @@ class _WalletScreenState extends State<WalletScreen> {
                       backgroundColor: AppTheme.primaryContainer,
                       child: Text(
                         auth.user?.displayName.substring(0, 1) ?? 'U',
-                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.primaryDark),
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.primaryDark,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -269,23 +316,36 @@ class _WalletScreenState extends State<WalletScreen> {
                         children: [
                           Text(
                             auth.user?.displayName ?? 'বই-হাট ইউজার',
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             auth.user?.phone ?? '',
-                            style: const TextStyle(color: AppTheme.textSecondary, fontSize: 13),
+                            style: const TextStyle(
+                              color: AppTheme.textSecondary,
+                              fontSize: 13,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFDCFCE7),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: const Text(
                               '✓ ভেরিফায়েড সদস্য',
-                              style: TextStyle(color: AppTheme.primaryDark, fontSize: 10, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                color: AppTheme.primaryDark,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ],
@@ -315,12 +375,20 @@ class _WalletScreenState extends State<WalletScreen> {
                         children: [
                           const Text(
                             'উত্তোলনযোগ্য ব্যালেন্স',
-                            style: TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           const SizedBox(height: 6),
                           Text(
                             Formatters.formatPrice(wallet.balance),
-                            style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
@@ -343,12 +411,20 @@ class _WalletScreenState extends State<WalletScreen> {
                         children: [
                           const Text(
                             'এসক্রো হোল্ড ব্যালেন্স',
-                            style: TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           const SizedBox(height: 6),
                           Text(
                             Formatters.formatPrice(wallet.pendingBalance),
-                            style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
@@ -362,7 +438,10 @@ class _WalletScreenState extends State<WalletScreen> {
               ElevatedButton.icon(
                 onPressed: _showPayoutDialog,
                 icon: const Icon(Icons.account_balance_outlined),
-                label: const Text('বিকাশ / নগদ পে-আউট রিকোয়েস্ট পাঠান', style: TextStyle(fontWeight: FontWeight.bold)),
+                label: const Text(
+                  'বিকাশ / নগদ পে-আউট রিকোয়েস্ট পাঠান',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
@@ -372,7 +451,11 @@ class _WalletScreenState extends State<WalletScreen> {
               // Transactions
               const Text(
                 'লেনদেন ইতিহাস (Transactions)',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textPrimary,
+                ),
               ),
               const SizedBox(height: 12),
 
@@ -385,7 +468,10 @@ class _WalletScreenState extends State<WalletScreen> {
                     border: Border.all(color: const Color(0xFFE2E8F0)),
                   ),
                   child: const Center(
-                    child: Text('এখনো কোনো লেনদেন রেকর্ড নেই', style: TextStyle(color: AppTheme.textSecondary)),
+                    child: Text(
+                      'এখনো কোনো লেনদেন রেকর্ড নেই',
+                      style: TextStyle(color: AppTheme.textSecondary),
+                    ),
                   ),
                 )
               else
@@ -395,7 +481,8 @@ class _WalletScreenState extends State<WalletScreen> {
                   itemCount: wallet.transactions.length,
                   itemBuilder: (context, index) {
                     final tx = wallet.transactions[index];
-                    final isCredit = tx.type == 'CREDIT' || tx.type == 'ESCROW_RELEASE';
+                    final isCredit =
+                        tx.type == 'CREDIT' || tx.type == 'ESCROW_RELEASE';
 
                     return Container(
                       margin: const EdgeInsets.only(bottom: 8),
@@ -406,17 +493,31 @@ class _WalletScreenState extends State<WalletScreen> {
                       ),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: isCredit ? const Color(0xFFDCFCE7) : const Color(0xFFFEE2E2),
+                          backgroundColor: isCredit
+                              ? const Color(0xFFDCFCE7)
+                              : const Color(0xFFFEE2E2),
                           child: Icon(
-                            isCredit ? Icons.arrow_downward : Icons.arrow_upward,
+                            isCredit
+                                ? Icons.arrow_downward
+                                : Icons.arrow_upward,
                             color: isCredit ? AppTheme.primaryDark : Colors.red,
                             size: 18,
                           ),
                         ),
-                        title: Text(tx.description.isNotEmpty ? tx.description : tx.type, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                        title: Text(
+                          tx.description.isNotEmpty ? tx.description : tx.type,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         subtitle: Text(
-                          DateFormat('dd MMM yyyy, hh:mm a').format(tx.createdAt),
-                          style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                          DateFormat('dd MMM yyyy, hh:mm a')
+                              .format(tx.createdAt),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppTheme.textSecondary,
+                          ),
                         ),
                         trailing: Text(
                           '${isCredit ? "+" : "-"}${Formatters.formatPrice(tx.amount)}',

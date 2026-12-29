@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/books_provider.dart';
@@ -30,7 +31,11 @@ class HomeScreen extends StatelessWidget {
                 color: AppTheme.primary,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.auto_stories, color: Colors.white, size: 20),
+              child: const Icon(
+                Icons.auto_stories,
+                color: Colors.white,
+                size: 20,
+              ),
             ),
             const SizedBox(width: 8),
             const Text(
@@ -56,14 +61,29 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Icon(Icons.location_on, color: AppTheme.primary, size: 14),
                 SizedBox(width: 4),
-                Text('ঢাকা', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.textPrimary)),
-                Icon(Icons.arrow_drop_down, color: AppTheme.textSecondary, size: 16),
+                Text(
+                  'ঢাকা',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
+                  ),
+                ),
+                Icon(
+                  Icons.arrow_drop_down,
+                  color: AppTheme.textSecondary,
+                  size: 16,
+                ),
               ],
             ),
           ),
           if (kDebugMode)
             IconButton(
-              icon: const Icon(Icons.settings_ethernet, color: AppTheme.primary, size: 20),
+              icon: const Icon(
+                Icons.settings_ethernet,
+                color: AppTheme.primary,
+                size: 20,
+              ),
               tooltip: 'সার্ভার আইপি কনফিগারেশন',
               onPressed: () => ServerConfigDialog.show(context),
             ),
@@ -77,7 +97,11 @@ class HomeScreen extends StatelessWidget {
                 AuthSheet.show(context);
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('লগইন আছেন: ${auth.user?.displayName ?? auth.user?.phone}')),
+                  SnackBar(
+                    content: Text(
+                      'লগইন আছেন: ${auth.user?.displayName ?? auth.user?.phone}',
+                    ),
+                  ),
                 );
               }
             },
@@ -94,11 +118,17 @@ class HomeScreen extends StatelessWidget {
             children: [
               // Search Bar Banner
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 8.0,
+                ),
                 child: GestureDetector(
                   onTap: onNavigateToSearch,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(14),
@@ -117,7 +147,10 @@ class HomeScreen extends StatelessWidget {
                         SizedBox(width: 10),
                         Text(
                           'বইয়ের নাম, লেখক বা বিষয় খুঁজুন...',
-                          style: TextStyle(color: AppTheme.textSecondary, fontSize: 13),
+                          style: TextStyle(
+                            color: AppTheme.textSecondary,
+                            fontSize: 13,
+                          ),
                         ),
                       ],
                     ),
@@ -140,7 +173,14 @@ class HomeScreen extends StatelessWidget {
                           margin: const EdgeInsets.only(right: 8),
                           child: Chip(
                             backgroundColor: AppTheme.primary,
-                            label: const Text('সকল বই', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                            label: const Text(
+                              'সকল বই',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                             padding: const EdgeInsets.symmetric(horizontal: 4),
                           ),
                         );
@@ -151,11 +191,20 @@ class HomeScreen extends StatelessWidget {
                         child: ActionChip(
                           backgroundColor: Colors.white,
                           side: const BorderSide(color: Color(0xFFE2E8F0)),
-                          label: Text(cat.nameBn, style: const TextStyle(fontSize: 12, color: AppTheme.textPrimary)),
+                          label: Text(
+                            cat.nameBn,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppTheme.textPrimary,
+                            ),
+                          ),
                           onPressed: () {
                             Navigator.of(context).push(
                               MaterialPageRoute(
-                                builder: (_) => SearchScreen(initialCategoryId: cat.id, initialTitle: cat.nameBn),
+                                builder: (_) => SearchScreen(
+                                  initialCategoryId: cat.id,
+                                  initialTitle: cat.nameBn,
+                                ),
                               ),
                             );
                           },
@@ -185,31 +234,49 @@ class HomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: const Text(
                               'নিরাপদ কেনাবেচা',
-                              style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 6),
                           const Text(
                             'নীলক্ষেত ও সারা দেশের বইপ্রেমীদের মিলনমেলা',
-                            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           const Text(
                             'এসক্রো পেমেন্ট ও পাঠাও কুরিয়ারের মাধ্যমে ঘরে বসেই বই গ্রহণ করুন।',
-                            style: TextStyle(color: Colors.white70, fontSize: 12),
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                            ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Icon(Icons.shield_outlined, color: Colors.white, size: 48),
+                    const Icon(
+                      Icons.shield_outlined,
+                      color: Colors.white,
+                      size: 48,
+                    ),
                   ],
                 ),
               ),
@@ -217,17 +284,30 @@ class HomeScreen extends StatelessWidget {
               // Recommendations Section
               if (booksProvider.recommendedBooks.isNotEmpty) ...[
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 4.0,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
                         'আপনার জন্য বাছাইকৃত বই',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary,
+                        ),
                       ),
                       TextButton(
                         onPressed: onNavigateToSearch,
-                        child: const Text('সব দেখুন', style: TextStyle(color: AppTheme.primary, fontSize: 13)),
+                        child: const Text(
+                          'সব দেখুন',
+                          style: TextStyle(
+                            color: AppTheme.primary,
+                            fontSize: 13,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -254,7 +334,10 @@ class HomeScreen extends StatelessWidget {
               if (booksProvider.rareBooks.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 4.0,
+                  ),
                   child: Row(
                     children: [
                       Container(
@@ -263,12 +346,20 @@ class HomeScreen extends StatelessWidget {
                           color: const Color(0xFFFEF3C7),
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: const Icon(Icons.stars, color: AppTheme.accent, size: 16),
+                        child: const Icon(
+                          Icons.stars,
+                          color: AppTheme.accent,
+                          size: 16,
+                        ),
                       ),
                       const SizedBox(width: 8),
                       const Text(
                         'দুর্লভ ও অ্যান্টিক বই',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary,
+                        ),
                       ),
                     ],
                   ),
@@ -297,7 +388,11 @@ class HomeScreen extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
                 child: Text(
                   'সাম্প্রতিক বইসমূহ',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
+                  ),
                 ),
               ),
 
@@ -321,12 +416,13 @@ class HomeScreen extends StatelessWidget {
                   child: GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: 0.65,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
-                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: 0.65,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                        ),
                     itemCount: booksProvider.books.length,
                     itemBuilder: (context, index) {
                       final book = booksProvider.books[index];

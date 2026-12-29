@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/app_theme.dart';
 import '../../core/formatters.dart';
 import '../../data/models/order_model.dart';
@@ -38,7 +39,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('অর্ডার #${order.orderNumber} এর জন্য কী সমস্যা হয়েছে জানান:'),
+              Text(
+                'অর্ডার #${order.orderNumber} এর জন্য কী সমস্যা হয়েছে জানান:',
+              ),
               const SizedBox(height: 12),
               TextField(
                 controller: reasonController,
@@ -60,12 +63,17 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 if (reason.isEmpty) return;
                 Navigator.of(ctx).pop();
                 try {
-                  final ordersProvider = Provider.of<OrdersProvider>(context, listen: false);
+                  final ordersProvider = Provider.of<OrdersProvider>(
+                    context,
+                    listen: false,
+                  );
                   await ordersProvider.raiseDispute(order.id, reason);
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('আপনার অভিযোগ গ্রহণ করা হয়েছে। টাকা এসক্রোতে সংরক্ষিত আছে।'),
+                        content: Text(
+                          'আপনার অভিযোগ গ্রহণ করা হয়েছে। টাকা এসক্রোতে সংরক্ষিত আছে।',
+                        ),
                         backgroundColor: AppTheme.accent,
                       ),
                     );
@@ -73,7 +81,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 } catch (e) {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(e.toString().replaceAll('Exception: ', ''))),
+                      SnackBar(
+                        content: Text(
+                          e.toString().replaceAll('Exception: ', ''),
+                        ),
+                      ),
                     );
                   }
                 }
@@ -137,7 +149,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.shopping_bag_outlined, size: 64, color: AppTheme.primary),
+                const Icon(
+                  Icons.shopping_bag_outlined,
+                  size: 64,
+                  color: AppTheme.primary,
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'অর্ডার দেখতে সাইন ইন করুন',
@@ -162,141 +178,195 @@ class _OrdersScreenState extends State<OrdersScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('আমার অর্ডারসমূহ'),
-      ),
+      appBar: AppBar(title: const Text('আমার অর্ডারসমূহ')),
       body: RefreshIndicator(
         color: AppTheme.primary,
         onRefresh: () => ordersProvider.fetchMyOrders(),
         child: ordersProvider.isLoading && ordersProvider.orders.isEmpty
-            ? const Center(child: CircularProgressIndicator(color: AppTheme.primary))
+            ? const Center(
+                child: CircularProgressIndicator(color: AppTheme.primary),
+              )
             : ordersProvider.orders.isEmpty
-                ? Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.inventory_2_outlined, size: 64, color: Colors.grey.shade400),
-                        const SizedBox(height: 12),
-                        const Text('আপনার কোনো সক্রিয় অর্ডার নেই', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                        const SizedBox(height: 4),
-                        const Text('বই-হাট থেকে আপনার পছন্দের বই খুঁজে অর্ডার করুন।', style: TextStyle(color: AppTheme.textSecondary)),
+            ? Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.inventory_2_outlined,
+                      size: 64,
+                      color: Colors.grey.shade400,
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'আপনার কোনো সক্রিয় অর্ডার নেই',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'বই-হাট থেকে আপনার পছন্দের বই খুঁজে অর্ডার করুন।',
+                      style: TextStyle(color: AppTheme.textSecondary),
+                    ),
+                  ],
+                ),
+              )
+            : ListView.builder(
+                padding: const EdgeInsets.all(16.0),
+                itemCount: ordersProvider.orders.length,
+                itemBuilder: (context, index) {
+                  final order = ordersProvider.orders[index];
+                  final statusColor = _statusColor(order.status);
+                  final firstItem = order.items.isNotEmpty
+                      ? order.items.first
+                      : null;
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.04),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
                       ],
                     ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.all(16.0),
-                    itemCount: ordersProvider.orders.length,
-                    itemBuilder: (context, index) {
-                      final order = ordersProvider.orders[index];
-                      final statusColor = _statusColor(order.status);
-                      final firstItem = order.items.isNotEmpty ? order.items.first : null;
-
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.04),
-                              blurRadius: 8,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Order No & Status Chip
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              // Order No & Status Chip
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    '#${order.orderNumber}',
-                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                    decoration: BoxDecoration(
-                                      color: statusColor.withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: Text(
-                                      _statusLabel(order.status),
-                                      style: TextStyle(color: statusColor, fontWeight: FontWeight.bold, fontSize: 11),
-                                    ),
-                                  ),
-                                ],
+                              Text(
+                                '#${order.orderNumber}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                ),
                               ),
-                              const Divider(height: 20),
-
-                              // Book Info
-                              Row(
-                                children: [
-                                  Container(
-                                    width: 48,
-                                    height: 60,
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFF1F5F9),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: const Icon(Icons.book, color: AppTheme.primary, size: 28),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: statusColor.withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  _statusLabel(order.status),
+                                  style: TextStyle(
+                                    color: statusColor,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 11,
                                   ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          firstItem?.title ?? 'বই-হাট অর্ডার আইটেম',
-                                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          'মোট পরিশোধ: ${Formatters.formatPrice(order.totalAmount)} (${order.paymentMethod})',
-                                          style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 16),
-
-                              // Actions Row
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: OutlinedButton.icon(
-                                      onPressed: () => CourierTrackingSheet.show(context, order),
-                                      icon: const Icon(Icons.local_shipping_outlined, size: 16),
-                                      label: const Text('কুরিয়ার ট্র্যাকিং', style: TextStyle(fontSize: 12)),
-                                      style: OutlinedButton.styleFrom(
-                                        padding: const EdgeInsets.symmetric(vertical: 8),
-                                        side: const BorderSide(color: AppTheme.primary),
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  if (order.status.toUpperCase() == 'DELIVERED')
-                                    TextButton(
-                                      onPressed: () => _showDisputeDialog(order),
-                                      child: const Text('অভিযোগ / Dispute', style: TextStyle(color: Colors.red, fontSize: 12)),
-                                    ),
-                                ],
+                                ),
                               ),
                             ],
                           ),
-                        ),
-                      );
-                    },
-                  ),
+                          const Divider(height: 20),
+
+                          // Book Info
+                          Row(
+                            children: [
+                              Container(
+                                width: 48,
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFF1F5F9),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: const Icon(
+                                  Icons.book,
+                                  color: AppTheme.primary,
+                                  size: 28,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      firstItem?.title ?? 'বই-হাট অর্ডার আইটেম',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      'মোট পরিশোধ: ${Formatters.formatPrice(order.totalAmount)} (${order.paymentMethod})',
+                                      style: const TextStyle(
+                                        color: AppTheme.textSecondary,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+
+                          // Actions Row
+                          Row(
+                            children: [
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  onPressed: () =>
+                                      CourierTrackingSheet.show(context, order),
+                                  icon: const Icon(
+                                    Icons.local_shipping_outlined,
+                                    size: 16,
+                                  ),
+                                  label: const Text(
+                                    'কুরিয়ার ট্র্যাকিং',
+                                    style: TextStyle(fontSize: 12),
+                                  ),
+                                  style: OutlinedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 8,
+                                    ),
+                                    side: const BorderSide(
+                                      color: AppTheme.primary,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              if (order.status.toUpperCase() == 'DELIVERED')
+                                TextButton(
+                                  onPressed: () => _showDisputeDialog(order),
+                                  child: const Text(
+                                    'অভিযোগ / Dispute',
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
       ),
     );
   }

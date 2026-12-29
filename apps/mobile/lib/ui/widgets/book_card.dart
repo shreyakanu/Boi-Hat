@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 import '../../core/app_theme.dart';
 import '../../core/formatters.dart';
 import '../../data/models/book_model.dart';
@@ -16,7 +17,8 @@ class BookCard extends StatelessWidget {
       onTap: () {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) => BookDetailScreen(bookId: book.id, initialBook: book),
+            builder: (_) =>
+                BookDetailScreen(bookId: book.id, initialBook: book),
           ),
         );
       },
@@ -52,13 +54,20 @@ class BookCard extends StatelessWidget {
                         child: SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primary),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppTheme.primary,
+                          ),
                         ),
                       ),
                     ),
                     errorWidget: (context, url, error) => Container(
                       color: const Color(0xFFF1F5F9),
-                      child: const Icon(Icons.book, color: Colors.grey, size: 36),
+                      child: const Icon(
+                        Icons.book,
+                        color: Colors.grey,
+                        size: 36,
+                      ),
                     ),
                   ),
                   // Condition Badge
@@ -66,7 +75,10 @@ class BookCard extends StatelessWidget {
                     top: 8,
                     left: 8,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.black.withValues(alpha: 0.7),
                         borderRadius: BorderRadius.circular(6),
@@ -87,7 +99,10 @@ class BookCard extends StatelessWidget {
                       top: 8,
                       right: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: AppTheme.accent,
                           borderRadius: BorderRadius.circular(6),
@@ -108,7 +123,10 @@ class BookCard extends StatelessWidget {
                       bottom: 8,
                       left: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: AppTheme.primaryDark,
                           borderRadius: BorderRadius.circular(4),
@@ -116,11 +134,19 @@ class BookCard extends StatelessWidget {
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.storefront, color: Colors.white, size: 10),
+                            Icon(
+                              Icons.storefront,
+                              color: Colors.white,
+                              size: 10,
+                            ),
                             SizedBox(width: 3),
                             Text(
                               'নীলক্ষেত শপ',
-                              style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ],
                         ),
@@ -175,7 +201,8 @@ class BookCard extends StatelessWidget {
                             fontSize: 15,
                           ),
                         ),
-                        if (book.originalPrice != null && book.originalPrice! > book.price) ...[
+                        if (book.originalPrice != null &&
+                            book.originalPrice! > book.price) ...[
                           const SizedBox(width: 4),
                           Text(
                             Formatters.formatPrice(book.originalPrice!),

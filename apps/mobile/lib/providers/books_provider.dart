@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../core/api_client.dart';
 import '../data/models/book_model.dart';
 
@@ -38,7 +39,9 @@ class BooksProvider extends ChangeNotifier {
       // 2. Fetch general books
       final booksData = await ApiClient.get('/books?limit=20');
       if (booksData is Map && booksData['items'] is List) {
-        _books = (booksData['items'] as List).map((b) => BookModel.fromJson(b)).toList();
+        _books = (booksData['items'] as List)
+            .map((b) => BookModel.fromJson(b))
+            .toList();
       } else if (booksData is List) {
         _books = booksData.map((b) => BookModel.fromJson(b)).toList();
       }
@@ -49,18 +52,26 @@ class BooksProvider extends ChangeNotifier {
         try {
           final rareData = await ApiClient.get('/books?is_rare=true&limit=10');
           if (rareData is Map && rareData['items'] is List) {
-            _rareBooks = (rareData['items'] as List).map((b) => BookModel.fromJson(b)).toList();
+            _rareBooks = (rareData['items'] as List)
+                .map((b) => BookModel.fromJson(b))
+                .toList();
           }
         } catch (_) {}
       }
 
       // 4. Fetch recommendations
       try {
-        final recData = await ApiClient.get('/recommendations/personalized?limit=8');
+        final recData = await ApiClient.get(
+          '/recommendations/personalized?limit=8',
+        );
         if (recData is List) {
-          _recommendedBooks = recData.map((b) => BookModel.fromJson(b)).toList();
+          _recommendedBooks = recData
+              .map((b) => BookModel.fromJson(b))
+              .toList();
         } else if (recData is Map && recData['items'] is List) {
-          _recommendedBooks = (recData['items'] as List).map((b) => BookModel.fromJson(b)).toList();
+          _recommendedBooks = (recData['items'] as List)
+              .map((b) => BookModel.fromJson(b))
+              .toList();
         }
       } catch (_) {
         _recommendedBooks = _books.take(6).toList();
@@ -99,7 +110,9 @@ class BooksProvider extends ChangeNotifier {
 
       final res = await ApiClient.get(endpoint);
       if (res is Map && res['items'] is List) {
-        return (res['items'] as List).map((b) => BookModel.fromJson(b)).toList();
+        return (res['items'] as List)
+            .map((b) => BookModel.fromJson(b))
+            .toList();
       } else if (res is List) {
         return res.map((b) => BookModel.fromJson(b)).toList();
       }
@@ -127,4 +140,3 @@ class BooksProvider extends ChangeNotifier {
     return newBook;
   }
 }
-

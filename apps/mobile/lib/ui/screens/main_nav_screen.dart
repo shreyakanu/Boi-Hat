@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../core/app_theme.dart';
 import 'home_screen.dart';
 import 'search_screen.dart';
@@ -19,22 +20,15 @@ class _MainNavScreenState extends State<MainNavScreen> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      HomeScreen(
-        onNavigateToSearch: () => setState(() => _currentIndex = 1),
-      ),
+      HomeScreen(onNavigateToSearch: () => setState(() => _currentIndex = 1)),
       const SearchScreen(),
-      PostAdScreen(
-        onPostSuccess: () => setState(() => _currentIndex = 0),
-      ),
+      PostAdScreen(onPostSuccess: () => setState(() => _currentIndex = 0)),
       const OrdersScreen(),
       const WalletScreen(),
     ];
 
     return Scaffold(
-      body: IndexedStack(
-        index: _currentIndex,
-        children: pages,
-      ),
+      body: IndexedStack(index: _currentIndex, children: pages),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
@@ -73,4 +67,3 @@ class _MainNavScreenState extends State<MainNavScreen> {
     );
   }
 }
-

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/app_theme.dart';
 import '../../data/models/order_model.dart';
 import '../../providers/auth_provider.dart';
@@ -46,11 +47,26 @@ class CourierTrackingSheet extends StatelessWidget {
     final courierName = parcel?.courier ?? 'PATHAO';
 
     final milestones = [
-      {'title': 'পার্সেল বুক করা হয়েছে', 'desc': 'বিক্রেতা কুরিয়ার পিকআপ শিডিউল করেছেন'},
-      {'title': 'পিকআপ সম্পন্ন', 'desc': 'রাইডার বিক্রেতার কাছ থেকে বই সংগ্রহ করেছেন'},
-      {'title': 'ট্রানজিটে আছে', 'desc': 'পার্সেলটি সেন্ট্রাল হাব হয়ে গন্তব্যের পথে চলছে'},
-      {'title': 'ডেলিভারির জন্য বের হয়েছে', 'desc': 'ডেলিভারি হিরো আপনার ঠিকানায় রওনা হয়েছেন'},
-      {'title': 'ডেলিভারি সম্পন্ন', 'desc': 'বইটি ক্রেতার হাতে হস্তান্তর করা হয়েছে'},
+      {
+        'title': 'পার্সেল বুক করা হয়েছে',
+        'desc': 'বিক্রেতা কুরিয়ার পিকআপ শিডিউল করেছেন',
+      },
+      {
+        'title': 'পিকআপ সম্পন্ন',
+        'desc': 'রাইডার বিক্রেতার কাছ থেকে বই সংগ্রহ করেছেন',
+      },
+      {
+        'title': 'ট্রানজিটে আছে',
+        'desc': 'পার্সেলটি সেন্ট্রাল হাব হয়ে গন্তব্যের পথে চলছে',
+      },
+      {
+        'title': 'ডেলিভারির জন্য বের হয়েছে',
+        'desc': 'ডেলিভারি হিরো আপনার ঠিকানায় রওনা হয়েছেন',
+      },
+      {
+        'title': 'ডেলিভারি সম্পন্ন',
+        'desc': 'বইটি ক্রেতার হাতে হস্তান্তর করা হয়েছে',
+      },
     ];
 
     final auth = Provider.of<AuthProvider>(context, listen: false);
@@ -88,7 +104,10 @@ class CourierTrackingSheet extends StatelessWidget {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: AppTheme.primaryContainer,
                           borderRadius: BorderRadius.circular(6),
@@ -105,14 +124,20 @@ class CourierTrackingSheet extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         'ট্র্যাকিং: $trackingCode',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'অর্ডার নং: #${order.orderNumber}',
-                    style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -144,19 +169,25 @@ class CourierTrackingSheet extends StatelessWidget {
                         height: 24,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: isPassed ? AppTheme.primary : const Color(0xFFE2E8F0),
+                          color: isPassed
+                              ? AppTheme.primary
+                              : const Color(0xFFE2E8F0),
                         ),
                         child: Icon(
                           isPassed ? Icons.check : Icons.circle,
                           size: 14,
-                          color: isPassed ? Colors.white : const Color(0xFF94A3B8),
+                          color: isPassed
+                              ? Colors.white
+                              : const Color(0xFF94A3B8),
                         ),
                       ),
                       if (index < milestones.length - 1)
                         Container(
                           width: 2,
                           height: 36,
-                          color: index < stepIndex ? AppTheme.primary : const Color(0xFFE2E8F0),
+                          color: index < stepIndex
+                              ? AppTheme.primary
+                              : const Color(0xFFE2E8F0),
                         ),
                     ],
                   ),
@@ -170,14 +201,21 @@ class CourierTrackingSheet extends StatelessWidget {
                           Text(
                             item['title']!,
                             style: TextStyle(
-                              fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
-                              color: isPassed ? AppTheme.textPrimary : AppTheme.textSecondary,
+                              fontWeight: isCurrent
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
+                              color: isPassed
+                                  ? AppTheme.textPrimary
+                                  : AppTheme.textSecondary,
                               fontSize: 14,
                             ),
                           ),
                           Text(
                             item['desc']!,
-                            style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: AppTheme.textSecondary,
+                            ),
                           ),
                         ],
                       ),
@@ -203,11 +241,19 @@ class CourierTrackingSheet extends StatelessWidget {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.developer_mode, size: 16, color: AppTheme.accent),
+                      Icon(
+                        Icons.developer_mode,
+                        size: 16,
+                        color: AppTheme.accent,
+                      ),
                       SizedBox(width: 6),
                       Text(
                         'স্যান্ডবক্স কুরিয়ার সিমুলেটর (Admin Debug)',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: AppTheme.textPrimary),
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                          color: AppTheme.textPrimary,
+                        ),
                       ),
                     ],
                   ),
@@ -217,12 +263,18 @@ class CourierTrackingSheet extends StatelessWidget {
                     runSpacing: 4,
                     children: [
                       ActionChip(
-                        label: const Text('পিকআপ', style: TextStyle(fontSize: 11)),
+                        label: const Text(
+                          'পিকআপ',
+                          style: TextStyle(fontSize: 11),
+                        ),
                         onPressed: () async {
                           final nav = Navigator.of(context);
                           final messenger = ScaffoldMessenger.of(context);
                           try {
-                            final ordersProvider = Provider.of<OrdersProvider>(context, listen: false);
+                            final ordersProvider = Provider.of<OrdersProvider>(
+                              context,
+                              listen: false,
+                            );
                             await ordersProvider.simulateCourierStep(
                               trackingId: trackingCode,
                               status: 'picked_up',
@@ -231,18 +283,26 @@ class CourierTrackingSheet extends StatelessWidget {
                             nav.pop();
                           } catch (_) {
                             messenger.showSnackBar(
-                              const SnackBar(content: Text('সিমুলেশন আপডেট করা যায়নি।')),
+                              const SnackBar(
+                                content: Text('সিমুলেশন আপডেট করা যায়নি।'),
+                              ),
                             );
                           }
                         },
                       ),
                       ActionChip(
-                        label: const Text('ট্রানজিট', style: TextStyle(fontSize: 11)),
+                        label: const Text(
+                          'ট্রানজিট',
+                          style: TextStyle(fontSize: 11),
+                        ),
                         onPressed: () async {
                           final nav = Navigator.of(context);
                           final messenger = ScaffoldMessenger.of(context);
                           try {
-                            final ordersProvider = Provider.of<OrdersProvider>(context, listen: false);
+                            final ordersProvider = Provider.of<OrdersProvider>(
+                              context,
+                              listen: false,
+                            );
                             await ordersProvider.simulateCourierStep(
                               trackingId: trackingCode,
                               status: 'in_transit',
@@ -251,18 +311,26 @@ class CourierTrackingSheet extends StatelessWidget {
                             nav.pop();
                           } catch (_) {
                             messenger.showSnackBar(
-                              const SnackBar(content: Text('সিমুলেশন আপডেট করা যায়নি।')),
+                              const SnackBar(
+                                content: Text('সিমুলেশন আপডেট করা যায়নি।'),
+                              ),
                             );
                           }
                         },
                       ),
                       ActionChip(
-                        label: const Text('ডেলিভারি সফল', style: TextStyle(fontSize: 11)),
+                        label: const Text(
+                          'ডেলিভারি সফল',
+                          style: TextStyle(fontSize: 11),
+                        ),
                         onPressed: () async {
                           final nav = Navigator.of(context);
                           final messenger = ScaffoldMessenger.of(context);
                           try {
-                            final ordersProvider = Provider.of<OrdersProvider>(context, listen: false);
+                            final ordersProvider = Provider.of<OrdersProvider>(
+                              context,
+                              listen: false,
+                            );
                             await ordersProvider.simulateCourierStep(
                               trackingId: trackingCode,
                               status: 'delivered',
@@ -271,7 +339,9 @@ class CourierTrackingSheet extends StatelessWidget {
                             nav.pop();
                           } catch (_) {
                             messenger.showSnackBar(
-                              const SnackBar(content: Text('সিমুলেশন আপডেট করা যায়নি।')),
+                              const SnackBar(
+                                content: Text('সিমুলেশন আপডেট করা যায়নি।'),
+                              ),
                             );
                           }
                         },
